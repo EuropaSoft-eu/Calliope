@@ -2,6 +2,13 @@
 
 Mémoire de suivi : une entrée par modification, la plus récente en haut.
 
+## 2026-12-30 — Graphe complet de l’application
+
+- Ajout du dossier `graph/` : cartographie interactive hors ligne, données JSON, copie chargeable en `file://`, diagramme Mermaid et générateur Python sans dépendance.
+- Le graphe couvre 221 nœuds et 443 relations : fichiers, modules, 116 fonctions déclarées, principaux appels, événements DOM, stockages, API navigateur, exports, API IA, tests et liens.
+- `generate.py` relit `Calliope.html` et `sw.js`, extrait les fonctions avec leurs lignes, valide les relations et synchronise les artefacts. Ouvrir `graph/index.html` pour explorer le graphe.
+- Testé : génération, syntaxe Python et JavaScript, cohérence JSON, références de lignes, liens locaux, IDs DOM et test d’exécution Node avec DOM simulé (vues, recherche, détails et layout). Navigateur headless indisponible : pas de contrôle visuel dans un vrai navigateur.
+
 ## 2026-10-27 — Nouveau logo : plume (v1.2.1)
 
 - Ancien logo (C blanc monoligne sur carré bleu) jugé « vraiment moche » par Yoann. Trois pistes présentées (plume, C Didot sur papier, C Didot sur encre) ; **plume retenue**.
