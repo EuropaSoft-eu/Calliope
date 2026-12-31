@@ -15,6 +15,16 @@ for (const match of scripts) {
 }
 assert.equal(scriptCount, 5);
 
+const spriteRule = html.match(/\.icon-sprite\s*\{([^}]*)\}/);
+assert.ok(spriteRule, "Style absent pour le sprite d’icônes");
+const spriteDeclarations = new Set(
+  spriteRule[1].split(";").map(declaration => declaration.trim()).filter(Boolean)
+);
+for (const declaration of ["position: absolute", "width: 0", "height: 0", "overflow: hidden"]) {
+  assert.ok(spriteDeclarations.has(declaration), `Déclaration absente du sprite : ${declaration}`);
+}
+assert.match(html, /<svg class="icon-sprite" aria-hidden="true">/);
+
 function extractFunction(source, name) {
   const start = source.indexOf(`function ${name}(`);
   assert.notEqual(start, -1, `Fonction absente : ${name}`);
@@ -210,7 +220,7 @@ async function main() {
   assert.equal(confirmations, 1);
   assert.equal(context.loaded.name, "b.md");
 
-  console.log("Test desktop : OK — syntaxe, mode navigateur, ouverture, confirmations et sauvegardes.");
+  console.log("Test desktop : OK — syntaxe, sprite d’icônes, mode navigateur, ouverture, confirmations et sauvegardes.");
 }
 
 main().catch(error => {
