@@ -1,0 +1,17 @@
+{
+  "name": "calliope-desktop",
+  "version": "1.2.1",
+  "private": true,
+  "description": "Application de bureau Calliope pour macOS, Windows et Linux",
+  "author": "EuropaSoft — Yoann CRAMATTE",
+  "license": "MIT",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "icons": "tauri icon src-tauri/icons/source.svg",
+    "test:desktop": "node scripts/test-desktop-bridge.mjs"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.1"
+  }
+}

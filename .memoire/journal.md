@@ -2,6 +2,14 @@
 
 Mémoire de suivi : une entrée par modification, la plus récente en haut.
 
+## 2026-12-31 — Applications de bureau Tauri
+
+- Ajout d’un wrapper Tauri 2.13.1 pour macOS universel, Windows x64 et Linux x64. `Calliope.html` reste la source unique embarquée ; le pont desktop est inactif dans les navigateurs.
+- Ouverture native des `.md` / `.markdown` par arguments Windows/Linux et `RunEvent::Opened` sur macOS, file d’attente commune, dialogues `rfd`, enregistrement sur le même chemin et Enregistrer sous. Associations `text/markdown` avec rôle `Editor` ; `.txt` volontairement exclu.
+- Ajout des icônes natives, du code de mise à jour MSI stable, des tests du pont JavaScript et d’un workflow GitHub Actions publiant les installers comme artefacts, sans release ni signature.
+- Testé : `cargo check`, deux tests Rust, `npm run test:desktop`, build Tauri Linux debug et paquet `.deb`. Le fichier `.desktop` généré contient `Exec=calliope %F` et `MimeType=text/markdown`.
+- Test réel sous Xvfb local sans TCP : ouverture d’un `.md` passé en argument, saisie clavier dans la WebView et `Ctrl+S` ; le fichier a bien été réécrit. Les builds macOS et Windows restent à valider par la CI, sur leurs systèmes natifs.
+
 ## 2026-10-27 — Nouveau logo : plume (v1.2.1)
 
 - Ancien logo (C blanc monoligne sur carré bleu) jugé « vraiment moche » par Yoann. Trois pistes présentées (plume, C Didot sur papier, C Didot sur encre) ; **plume retenue**.
