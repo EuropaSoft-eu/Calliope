@@ -1992,6 +1992,10 @@ Conseils :
   };
 
   var handle = null;      // FileSystemFileHandle si l'API est disponible
+  var desktopPath = null;
+  var desktopActive = false;
+  var desktopRefreshing = false;
+  var desktopRefreshAgain = false;
   var previewTimer = null;
 
   /* =====================================================================
@@ -2978,12 +2982,18 @@ Conseils :
 
   function newDoc() {
     if (state.dirty && !confirm('Le document a été modifié. Continuer et perdre les changements ?')) return;
-    ta.value = ''; state.name = 'Sans titre.md'; handle = null;
+    ta.value = ''; state.name = 'Sans titre.md'; handle = null; desktopPath = null;
     setDirty(false); renderAll(); saveDoc();
     setVue('edition', true);
   }
 
   function openFile() {
+    if (desktopActive) {
+      desktopInvoke('open_desktop_file').catch(function (error) {
+        toast('Ouverture impossible : ' + desktopError(error));
+      });
+      return;
+    }
     if (window.showOpenFilePicker) {
       window.showOpenFilePicker({
         types: [{ description: 'Markdown', accept: { 'text/markdown': ['.md', '.markdown', '.txt'] } }]
@@ -3011,6 +3021,7 @@ Conseils :
   });
 
   function loadText(text, name) {
+    desktopPath = null;
     ta.value = text;
     state.name = name || 'Sans titre.md';
     setDirty(false); renderAll(); saveDoc();
@@ -3031,6 +3042,10 @@ Conseils :
 
   function saveMd() {
     var name = state.name.replace(/\.(md|markdown|txt)$/i, '') + '.md';
+    if (desktopActive) {
+      saveDesktopFile(name);
+      return;
+    }
     if (handle && handle.createWritable) {
       handle.createWritable().then(function (w) {
         return w.write(ta.value).then(function () { return w.close(); });
@@ -3065,7 +3080,76 @@ Conseils :
 
   function saveAs() {
     handle = null;
+    desktopPath = null;
     saveMd();
+  }
+
+  function desktopError(error) {
+    return error && error.message ? error.message : String(error);
+  }
+
+  function desktopInvoke(command, args) {
+    return window.__TAURI__.core.invoke(command, args || {});
+  }
+
+  function openDesktopFile(file, confirmReplace) {
+    if (state.dirty || confirmReplace) {
+      var message = state.dirty
+        ? 'Le document a été modifié. Ouvrir « ' + file.name + ' » et perdre les changements ?'
+        : 'Ouvrir « ' + file.name + ' » et remplacer le document affiché ?';
+      if (!confirm(message)) return;
+    }
+    handle = null;
+    loadText(file.content, file.name);
+    desktopPath = file.path;
+  }
+
+  function refreshDesktopFiles() {
+    if (desktopRefreshing) {
+      desktopRefreshAgain = true;
+      return;
+    }
+    desktopRefreshing = true;
+    desktopInvoke('take_pending_files').then(function (pending) {
+      pending.errors.forEach(function (message) { toast(message); });
+      pending.files.forEach(function (file, index) {
+        openDesktopFile(file, index > 0);
+      });
+    }).catch(function (error) {
+      toast('Ouverture impossible : ' + desktopError(error));
+    }).finally(function () {
+      desktopRefreshing = false;
+      if (desktopRefreshAgain) {
+        desktopRefreshAgain = false;
+        refreshDesktopFiles();
+      }
+    });
+  }
+
+  function saveDesktopFile(name) {
+    var command = desktopPath ? 'save_desktop_file' : 'save_desktop_file_as';
+    var args = desktopPath
+      ? { path: desktopPath, content: ta.value }
+      : { defaultName: name, content: ta.value };
+    desktopInvoke(command, args).then(function (file) {
+      if (!file) return;
+      desktopPath = file.path;
+      state.name = file.name;
+      handle = null;
+      setDirty(false);
+      saveDoc();
+      toast('Enregistré : ' + file.name);
+    }).catch(function (error) {
+      toast('Enregistrement impossible : ' + desktopError(error));
+    });
+  }
+
+  function initDesktop() {
+    if (!window.__TAURI__ || !window.__TAURI__.core || !window.__TAURI__.event) return;
+    desktopActive = true;
+    Promise.resolve(window.__TAURI__.event.listen('calliope://files-pending', refreshDesktopFiles))
+      .catch(function (error) { toast('Événements desktop indisponibles : ' + desktopError(error)); });
+    refreshDesktopFiles();
   }
 
   function firstHeading() {
@@ -3487,9 +3571,9 @@ Conseils :
       '<p class="apropos-citation">' + INFOS.origine + '</p>' +
 
       '<table class="apropos-fiche">' +
-        '<tr><th>Dépendances</th><td>aucune : ni framework, ni bibliothèque, ni police distante</td></tr>' +
+        '<tr><th>Dépendances</th><td>' + (desktopActive ? 'Tauri 2 et rfd pour le wrapper natif ; frontend sans dépendance' : 'aucune : ni framework, ni bibliothèque, ni police distante') + '</td></tr>' +
         '<tr><th>Réseau</th><td>aucun envoi : vos textes restent sur l\'appareil, l\'application installée fonctionne hors ligne</td></tr>' +
-        '<tr><th>Construction</th><td>aucune : le fichier <i>est</i> le programme</td></tr>' +
+        '<tr><th>Construction</th><td>' + (desktopActive ? 'Tauri / Cargo, avec <i>Calliope.html</i> embarqué' : 'aucune : le fichier <i>est</i> le programme') + '</td></tr>' +
         '<tr><th>Auteur</th><td>' + INFOS.entreprise + ' — ' + INFOS.auteur + '</td></tr>' +
         '<tr><th>Assistance IA</th><td>' + INFOS.ia + '</td></tr>' +
         '<tr><th>Licence</th><td>' + INFOS.licence + ' · © ' + INFOS.annee + ' ' + INFOS.entreprise + '</td></tr>' +
@@ -3720,7 +3804,7 @@ Conseils :
                !/Chrome|Chromium|CriOS|Edg|FxiOS|Firefox|OPR/.test(navigator.userAgent);
 
   function dejaInstalle() {
-    return window.navigator.standalone === true ||
+    return desktopActive || window.navigator.standalone === true ||
            (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   }
 
@@ -3921,13 +4005,16 @@ Conseils :
    * 12. Demarrage
    * ===================================================================== */
 
+  initDesktop();
   loadPrefs();
   applyTheme();
   applyLook();
   applyModes();
   initTooltips();
-  preparerInstallation();
-  enregistrerHorsLigne();
+  if (!desktopActive) {
+    preparerInstallation();
+    enregistrerHorsLigne();
+  }
   majBoutonInstall();
   afficherRecents();
   if (!ta.value) ta.value = SAMPLE;

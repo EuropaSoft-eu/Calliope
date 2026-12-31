@@ -42,6 +42,7 @@ GROUPS = [
     ("application", "Application"),
     ("fichiers", "Fichiers"),
     ("pwa", "PWA"),
+    ("desktop", "Desktop"),
     ("ia", "Assistants IA"),
     ("tests", "Tests"),
     ("donnees", "Données"),
@@ -89,6 +90,44 @@ def call(source: str, target: str, label: str = "") -> None:
 source_text = CALLIOPE.read_text(encoding="utf-8")
 source_lines = source_text.splitlines()
 sw_text = SERVICE_WORKER.read_text(encoding="utf-8")
+sw_lines = sw_text.splitlines()
+TAURI_MAIN = ROOT / "src-tauri" / "src" / "main.rs"
+tauri_text = TAURI_MAIN.read_text(encoding="utf-8")
+tauri_lines = tauri_text.splitlines()
+TAURI_CONFIG = ROOT / "src-tauri" / "tauri.conf.json"
+tauri_config_lines = TAURI_CONFIG.read_text(encoding="utf-8").splitlines()
+
+
+def find_line(lines: list[str], anchor: str, start: int = 1, occurrence: int = 1) -> int:
+    found = 0
+    for line_number in range(start, len(lines) + 1):
+        if anchor in lines[line_number - 1]:
+            found += 1
+            if found == occurrence:
+                return line_number
+    raise ValueError(f"Repère introuvable : {anchor}")
+
+
+def L(anchor: str, start: int = 1, occurrence: int = 1) -> int:
+    return find_line(source_lines, anchor, start, occurrence)
+
+
+def SW(anchor: str, start: int = 1, occurrence: int = 1) -> int:
+    return find_line(sw_lines, anchor, start, occurrence)
+
+
+def R(anchor: str, start: int = 1, occurrence: int = 1) -> int:
+    return find_line(tauri_lines, anchor, start, occurrence)
+
+
+def C(anchor: str, start: int = 1, occurrence: int = 1) -> int:
+    return find_line(tauri_config_lines, anchor, start, occurrence)
+
+
+def section(start_anchor: str, end_anchor: str, inclusive: bool = False) -> tuple[int, int]:
+    start = L(start_anchor)
+    end = L(end_anchor, start=start + 1)
+    return start, end if inclusive else end - 1
 
 files = [
     ("file-calliope", "Calliope.html", "Application complète : styles, structure, parseur, coloration, logique et test.", "Calliope.html", 1),
@@ -101,50 +140,53 @@ files = [
     ("file-license", "LICENSE", "Licence MIT du projet.", "LICENSE", 1),
     ("file-gitignore", ".gitignore", "Exclusions Git du projet.", ".gitignore", 1),
     ("file-memory", ".memoire/journal.md", "Journal de suivi des modifications du projet.", ".memoire/journal.md", 1),
+    ("file-package", "package.json", "CLI Tauri et scripts de build/test desktop.", "package.json", 1),
+    ("file-cargo", "src-tauri/Cargo.toml", "Dépendances Rust du wrapper desktop.", "src-tauri/Cargo.toml", 1),
+    ("file-tauri-main", "src-tauri/src/main.rs", "Commandes natives et gestion des fichiers ouverts par l’OS.", "src-tauri/src/main.rs", 1),
+    ("file-tauri-config", "src-tauri/tauri.conf.json", "Configuration Tauri, CSP, icônes et associations Markdown.", "src-tauri/tauri.conf.json", 1),
+    ("file-desktop-workflow", ".github/workflows/desktop.yml", "Compilation CI des applications macOS, Windows et Linux.", ".github/workflows/desktop.yml", 1),
+    ("file-desktop-test", "scripts/test-desktop-bridge.mjs", "Tests du pont desktop avec API Tauri simulée.", "scripts/test-desktop-bridge.mjs", 1),
 ]
 for file_id, label, description, path, line in files:
     node(file_id, label, "file", "projet", description, path=path, line=line)
 
-modules = [
-    ("module-css", "app.css", 18, 1121, "interface", None, "Thèmes, mise en page, éditeur, aperçu, impression et responsive."),
-    ("module-guide", "#guide-agents", 1124, 1190, "ia", None, "Mode d’emploi Markdown pour les assistants qui pilotent la page."),
-    ("module-icons", "Jeu d’icônes SVG", 1192, 1226, "interface", None, "Symboles SVG internes utilisés par les contrôles."),
-    ("module-header", "Barre de titre", 1227, 1323, "interface", None, "Fichiers, modes, vues, thème, installation et menu principal."),
-    ("module-toolbar", "Barre de mise en forme", 1324, 1381, "interface", None, "Commandes d’insertion et de transformation Markdown."),
-    ("module-main", "Zone principale", 1382, 1393, "interface", None, "Superposition éditeur/coloration et panneau d’aperçu."),
-    ("module-status", "Barre d’état", 1394, 1419, "interface", None, "Statistiques, contexte, modes et position du curseur."),
-    ("module-export-css", "export-style.js", 1420, 1479, "exports", None, "CSS autonome injecté dans les exports HTML."),
-    ("module-markdown", "markdown.js", 1480, 1827, "markdown", None, "Parseur Markdown maison en passes blocs puis inline."),
-    ("module-highlighter", "highlight.js", 1828, 1954, "coloration", None, "Calque de coloration aligné au caractère près sur le textarea."),
-    ("module-app", "app.js", 1955, 3942, "application", None, "Logique applicative et démarrage de Calliope."),
-    ("module-prefs", "1. Préférences persistantes", 1997, 2053, "donnees", "module-app", "Chargement, migration et sauvegarde des préférences et du document."),
-    ("module-look", "2. Apparence et modes", 2054, 2112, "application", "module-app", "Thème, police, dimensions, vues et états visuels des contrôles."),
-    ("module-render", "3. Rendu", 2113, 2203, "application", "module-app", "Coloration, aperçu différé, statistiques et état du document."),
-    ("module-scroll", "4. Défilement", 2204, 2322, "application", "module-app", "Machine à écrire et synchronisation bidirectionnelle par ancres."),
-    ("module-input", "5. Saisie et formatage", 2323, 2810, "application", "module-app", "Événements du textarea, raccourcis, insertions et contexte au curseur."),
-    ("module-recents", "6. Documents récents", 2811, 2975, "fichiers", "module-app", "Historique local et descripteurs de fichiers dans IndexedDB."),
-    ("module-files", "7. Fichiers et exports", 2976, 3160, "fichiers", "module-app", "Ouverture, enregistrement, téléchargements, exports et glisser-déposer."),
-    ("module-ui", "8. Interface et dialogues", 3161, 3564, "interface", "module-app", "Contrôles, vues, modes, raccourcis, plein écran et fenêtres modales."),
-    ("module-tooltips", "9. Bulles d’aide", 3565, 3640, "interface", "module-app", "Infobulles thèmeés et adaptation des raccourcis à la plateforme."),
-    ("module-sample", "10. Document d’exemple", 3641, 3685, "application", "module-app", "Contenu Markdown initial et commande de rechargement de l’exemple."),
-    ("module-pwa", "11. Identité et installation", 3686, 3887, "pwa", "module-app", "Logo, manifeste dynamique, icônes, installation et service worker."),
-    ("module-ai", "11 bis. API pour agents IA", 3888, 3920, "ia", "module-app", "Objet window.calliope gelé et protection des modifications non enregistrées."),
-    ("module-startup", "12. Démarrage", 3921, 3942, "application", "module-app", "Initialisation des préférences, de l’interface, de la PWA et du document."),
-    ("module-test", "Test d’alignement", 3943, 4125, "tests", None, "Treize mesures sur l’éditeur réel avec #test-alignement."),
-    ("module-sw", "Service worker", 12, 54, "pwa", None, "Installation, activation, nettoyage des caches et stratégie cache puis réseau."),
+module_definitions = [
+    ("module-css", "app.css", "<style>", "</style>", "interface", None, "Thèmes, mise en page, éditeur, aperçu, impression et responsive.", True),
+    ("module-guide", "#guide-agents", '<script type="text/markdown" id="guide-agents">', "</script>", "ia", None, "Mode d’emploi Markdown pour les assistants qui pilotent la page.", True),
+    ("module-icons", "Jeu d’icônes SVG", "<!-- ================= icones", "<!-- ================= barre de titre", "interface", None, "Symboles SVG internes utilisés par les contrôles.", False),
+    ("module-header", "Barre de titre", "<!-- ================= barre de titre", "<!-- ================= barre de mise en forme", "interface", None, "Fichiers, modes, vues, thème, installation et menu principal.", False),
+    ("module-toolbar", "Barre de mise en forme", "<!-- ================= barre de mise en forme", "<!-- ================= zone principale", "interface", None, "Commandes d’insertion et de transformation Markdown.", False),
+    ("module-main", "Zone principale", "<!-- ================= zone principale", "<!-- ================= barre d'etat", "interface", None, "Superposition éditeur/coloration et panneau d’aperçu.", False),
+    ("module-status", "Barre d’état", "<!-- ================= barre d'etat", "* export-style.js", "interface", None, "Statistiques, contexte, modes et position du curseur.", False),
+    ("module-export-css", "export-style.js", "* export-style.js", "</script>", "exports", None, "CSS autonome injecté dans les exports HTML.", True),
+    ("module-markdown", "markdown.js", "* markdown.js", "</script>", "markdown", None, "Parseur Markdown maison en passes blocs puis inline.", True),
+    ("module-highlighter", "highlight.js", "* highlight.js", "</script>", "coloration", None, "Calque de coloration aligné au caractère près sur le textarea.", True),
+    ("module-app", "app.js", "* app.js", "</script>", "application", None, "Logique applicative et démarrage de Calliope.", True),
+    ("module-prefs", "1. Préférences persistantes", "* 1. Preferences persistantes", "* 2. Application des preferences", "donnees", "module-app", "Chargement, migration et sauvegarde des préférences et du document.", False),
+    ("module-look", "2. Apparence et modes", "* 2. Application des preferences", "* 3. Rendu", "application", "module-app", "Thème, police, dimensions, vues et états visuels des contrôles.", False),
+    ("module-render", "3. Rendu", "* 3. Rendu", "* 4. Defilement", "application", "module-app", "Coloration, aperçu différé, statistiques et état du document.", False),
+    ("module-scroll", "4. Défilement", "* 4. Defilement", "* 5. Saisie", "application", "module-app", "Machine à écrire et synchronisation bidirectionnelle par ancres.", False),
+    ("module-input", "5. Saisie et formatage", "* 5. Saisie", "* 6. Documents recents", "application", "module-app", "Événements du textarea, raccourcis, insertions et contexte au curseur.", False),
+    ("module-recents", "6. Documents récents", "* 6. Documents recents", "* 7. Fichiers", "fichiers", "module-app", "Historique local et descripteurs de fichiers dans IndexedDB.", False),
+    ("module-files", "7. Fichiers et exports", "* 7. Fichiers", "* 8. Interface", "fichiers", "module-app", "Ouverture, enregistrement, téléchargements, exports et glisser-déposer.", False),
+    ("module-desktop-bridge", "Pont desktop JavaScript", "function desktopError", "function firstHeading", "desktop", "module-files", "Ouverture et enregistrement natifs via window.__TAURI__.", False),
+    ("module-ui", "8. Interface et dialogues", "* 8. Interface", "* 9. Bulles", "interface", "module-app", "Contrôles, vues, modes, raccourcis, plein écran et fenêtres modales.", False),
+    ("module-tooltips", "9. Bulles d’aide", "* 9. Bulles", "* 10. Document", "interface", "module-app", "Infobulles thèmeés et adaptation des raccourcis à la plateforme.", False),
+    ("module-sample", "10. Document d’exemple", "* 10. Document", "* 11. Identite", "application", "module-app", "Contenu Markdown initial et commande de rechargement de l’exemple.", False),
+    ("module-pwa", "11. Identité et installation", "* 11. Identite", "* 11 bis.", "pwa", "module-app", "Logo, manifeste dynamique, icônes, installation et service worker.", False),
+    ("module-ai", "11 bis. API pour agents IA", "* 11 bis.", "* 12. Demarrage", "ia", "module-app", "Objet window.calliope gelé et protection des modifications non enregistrées.", False),
+    ("module-startup", "12. Démarrage", "* 12. Demarrage", "</script>", "application", "module-app", "Initialisation des préférences, de l’interface, de la PWA et du document.", False),
+    ("module-test", "Test d’alignement", "* Test d'alignement du calque", "</script>", "tests", None, "Treize mesures sur l’éditeur réel avec #test-alignement.", True),
 ]
+modules = []
+for module_id, label, start_anchor, end_anchor, group, parent, description, inclusive in module_definitions:
+    start, end = section(start_anchor, end_anchor, inclusive)
+    modules.append((module_id, label, start, end, group, parent, description))
+modules.append(("module-sw", "Service worker", 1, len(sw_lines), "pwa", None, "Installation, activation, nettoyage des caches et stratégie cache puis réseau."))
 
-module_by_id = {}
 for module_id, label, start, end, group, parent, description in modules:
     path = "sw.js" if module_id == "module-sw" else "Calliope.html"
     node(module_id, label, "module", group, description, path=path, line=start, endLine=end)
-    module_by_id[module_id] = {
-        "id": module_id,
-        "start": start,
-        "end": end,
-        "group": group,
-        "path": path,
-    }
     if parent:
         edge(parent, module_id, "contains")
     else:
@@ -161,6 +203,7 @@ prefixes = {
     "module-input": "input",
     "module-recents": "recents",
     "module-files": "files",
+    "module-desktop-bridge": "desktop",
     "module-ui": "ui",
     "module-tooltips": "tooltips",
     "module-pwa": "pwa",
@@ -195,11 +238,11 @@ for line_number, line in enumerate(source_lines, 1):
     edge(module_id, function_id, "contains")
     function_count += 1
 
-node("api-export-css", "window.EXPORT_CSS", "api", "exports", "Feuille de style autonome pour les documents exportés.", path="Calliope.html", line=1477)
-node("api-markdown", "window.Markdown", "api", "markdown", "API render, escapeHtml et slugify du parseur.", path="Calliope.html", line=1825)
-node("api-highlighter", "window.Highlighter", "api", "coloration", "API render du calque de coloration.", path="Calliope.html", line=1952)
-node("api-calliope", "window.calliope", "api", "ia", "Interface gelée destinée aux assistants et agents IA.", path="Calliope.html", line=3895)
-node("test-result", "window.__resultatTest", "test", "tests", "Verdict booléen global du test d’alignement.", path="Calliope.html", line=4123)
+node("api-export-css", "window.EXPORT_CSS", "api", "exports", "Feuille de style autonome pour les documents exportés.", path="Calliope.html", line=L("global.EXPORT_CSS"))
+node("api-markdown", "window.Markdown", "api", "markdown", "API render, escapeHtml et slugify du parseur.", path="Calliope.html", line=L("global.Markdown"))
+node("api-highlighter", "window.Highlighter", "api", "coloration", "API render du calque de coloration.", path="Calliope.html", line=L("global.Highlighter"))
+node("api-calliope", "window.calliope", "api", "ia", "Interface gelée destinée aux assistants et agents IA.", path="Calliope.html", line=L("window.calliope = Object.freeze"))
+node("test-result", "window.__resultatTest", "test", "tests", "Verdict booléen global du test d’alignement.", path="Calliope.html", line=L("window.__resultatTest"))
 edge("module-export-css", "api-export-css", "produces")
 edge("module-markdown", "api-markdown", "produces")
 edge("module-highlighter", "api-highlighter", "produces")
@@ -207,27 +250,29 @@ edge("module-ai", "api-calliope", "produces")
 edge("module-test", "test-result", "produces")
 
 ui_nodes = [
-    ("ui-header", "Barre de titre", "module-header", "Contrôles généraux et sélecteur de vue.", 1228),
-    ("ui-toolbar", "Barre de formatage", "module-toolbar", "Boutons de transformation du Markdown.", 1325),
-    ("ui-editor", "textarea#editor", "module-main", "Zone de saisie Markdown et source de vérité du document.", 1386),
-    ("ui-highlight", "pre#hl", "module-main", "Calque coloré superposé au textarea.", 1385),
-    ("ui-preview", "article#preview", "module-main", "Rendu HTML avec ancres data-line.", 1390),
-    ("ui-status", "Barre d’état", "module-status", "Compteurs, contexte et position du curseur.", 1395),
-    ("ui-menu", "Menu principal", "module-header", "Préférences, exports, exemple, aide et à propos.", 1267),
-    ("ui-recents", "Menu des documents récents", "module-recents", "Liste des douze derniers documents.", 1232),
-    ("ui-modal", "Fenêtre modale", "module-ui", "À propos, raccourcis et guide d’installation.", 1408),
-    ("ui-file-input", "input#fileInput", "module-files", "Repli de sélection de fichier local.", 1418),
-    ("ui-install", "Contrôle Installer", "module-pwa", "Bouton et entrée de menu d’installation PWA.", 1256),
-    ("ui-logo", "Logo vectoriel", "module-pwa", "Source SVG des icônes et du manifeste.", 3796),
+    ("ui-header", "Barre de titre", "module-header", "Contrôles généraux et sélecteur de vue.", L('<header class="headerbar">')),
+    ("ui-toolbar", "Barre de formatage", "module-toolbar", "Boutons de transformation du Markdown.", L('<div class="toolbar"')),
+    ("ui-editor", "textarea#editor", "module-main", "Zone de saisie Markdown et source de vérité du document.", L('<textarea id="editor"')),
+    ("ui-highlight", "pre#hl", "module-main", "Calque coloré superposé au textarea.", L('<pre id="hl"')),
+    ("ui-preview", "article#preview", "module-main", "Rendu HTML avec ancres data-line.", L('<article id="preview"')),
+    ("ui-status", "Barre d’état", "module-status", "Compteurs, contexte et position du curseur.", L('<footer class="statusbar">')),
+    ("ui-menu", "Menu principal", "module-header", "Préférences, exports, exemple, aide et à propos.", L('<div class="menu" id="menu"')),
+    ("ui-recents", "Menu des documents récents", "module-recents", "Liste des douze derniers documents.", L('id="menuRecents"')),
+    ("ui-modal", "Fenêtre modale", "module-ui", "À propos, raccourcis et guide d’installation.", L('<div class="modale" id="modale"')),
+    ("ui-file-input", "input#fileInput", "module-files", "Repli de sélection de fichier local.", L('<input type="file" id="fileInput"')),
+    ("ui-install", "Contrôle Installer", "module-pwa", "Bouton et entrée de menu d’installation PWA.", L('id="btnInstall"')),
+    ("ui-logo", "Logo vectoriel", "module-pwa", "Source SVG des icônes et du manifeste.", L("function dessinLogo")),
 ]
 for ui_id, label, parent, description, line in ui_nodes:
     node(ui_id, label, "ui", "interface", description, path="Calliope.html", line=line)
     edge(parent, ui_id, "contains")
 
-node("state-app", "state", "state", "application", "Préférences, modes, vue, nom du fichier et indicateur dirty.", path="Calliope.html", line=1988)
-node("state-handle", "handle", "state", "fichiers", "Descripteur FileSystemFileHandle du fichier courant, ou null.", path="Calliope.html", line=1994)
-node("data-infos", "INFOS", "data", "application", "Fiche d’identité recopiée depuis AppInfo.json pour fonctionner en file://.", path="Calliope.html", line=3432)
-node("data-sample", "SAMPLE", "data", "application", "Document Markdown d’exemple chargé si aucun texte n’est restauré.", path="Calliope.html", line=3644)
+node("state-app", "state", "state", "application", "Préférences, modes, vue, nom du fichier et indicateur dirty.", path="Calliope.html", line=L("var state = {"))
+node("state-handle", "handle", "state", "fichiers", "Descripteur FileSystemFileHandle du fichier courant, ou null.", path="Calliope.html", line=L("var handle = null;"))
+node("state-desktop-path", "desktopPath", "state", "desktop", "Chemin natif du fichier desktop courant, ou null.", path="Calliope.html", line=L("var desktopPath"))
+node("data-infos", "INFOS", "data", "application", "Fiche d’identité recopiée depuis AppInfo.json pour fonctionner en file://.", path="Calliope.html", line=L("var INFOS = {"))
+node("data-sample", "SAMPLE", "data", "application", "Document Markdown d’exemple chargé si aucun texte n’est restauré.", path="Calliope.html", line=L("var SAMPLE = ["))
+node("api-tauri", "window.__TAURI__", "api", "desktop", "API Tauri exposée dans la WebView native.", path="Calliope.html", line=L("function desktopInvoke"))
 edge("module-look", "state-app", "reads")
 edge("module-look", "state-app", "writes")
 edge("module-render", "state-app", "reads")
@@ -246,33 +291,33 @@ edge("module-sample", "data-sample", "produces")
 edge("module-startup", "data-sample", "reads", "si le document est vide")
 
 storage_nodes = [
-    ("store-prefs", "localStorage calliope:prefs", "Préférences sérialisées, version PREFS_V = 2.", 2030),
-    ("store-doc", "localStorage calliope:doc", "Sauvegarde automatique du Markdown après 400 ms.", 2043),
-    ("store-name", "localStorage calliope:name", "Nom du document restauré au démarrage.", 2043),
-    ("store-recents", "localStorage calliope:recents", "Métadonnées des douze documents récents.", 2840),
-    ("store-legacy", "Clés apostrophe-vanilla:*", "Ancien stockage migré une seule fois vers calliope:*.", 2015),
-    ("store-idb", "IndexedDB calliope / descripteurs", "Descripteurs de fichiers indexés par identifiant de document récent.", 2822),
-    ("store-cache", "Cache Storage calliope-v3", "Copies de ./, index.html et Calliope.html pour le hors ligne.", 18),
+    ("store-prefs", "localStorage calliope:prefs", "Préférences sérialisées, version PREFS_V = 2.", L("function savePrefs")),
+    ("store-doc", "localStorage calliope:doc", "Sauvegarde automatique du Markdown après 400 ms.", L("function saveDoc")),
+    ("store-name", "localStorage calliope:name", "Nom du document restauré au démarrage.", L("function saveDoc")),
+    ("store-recents", "localStorage calliope:recents", "Métadonnées des douze documents récents.", L("function lireRecents")),
+    ("store-legacy", "Clés apostrophe-vanilla:*", "Ancien stockage migré une seule fois vers calliope:*.", L("localStorage.getItem(ANCIENNE_CLE")),
+    ("store-idb", "IndexedDB calliope / descripteurs", "Descripteurs de fichiers indexés par identifiant de document récent.", L("function avecMagasin")),
+    ("store-cache", "Cache Storage calliope-v3", "Copies de ./, index.html et Calliope.html pour le hors ligne.", SW("var CACHE")),
 ]
 for store_id, label, description, line in storage_nodes:
     path = "sw.js" if store_id == "store-cache" else "Calliope.html"
     node(store_id, label, "storage", "donnees", description, path=path, line=line)
 
 browser_nodes = [
-    ("browser-local-storage", "Local Storage", "Persistance synchrone des préférences, du texte et de l’historique.", "Calliope.html", 2003),
-    ("browser-indexeddb", "IndexedDB", "Persistance asynchrone des descripteurs de fichiers.", "Calliope.html", 2825),
-    ("browser-fs-access", "File System Access API", "Ouverture et réécriture des fichiers avec autorisation.", "Calliope.html", 2987),
-    ("browser-download", "Blob + téléchargement", "Repli d’enregistrement et génération des fichiers exportés.", "Calliope.html", 3023),
-    ("browser-print", "window.print()", "Boîte d’impression utilisée pour l’export PDF.", "Calliope.html", 3105),
-    ("browser-clipboard", "Clipboard API", "Copie HTML et Markdown, avec repli execCommand.", "Calliope.html", 3110),
-    ("browser-dragdrop", "Drag and Drop API", "Ouverture d’un fichier déposé et capture de son descripteur.", "Calliope.html", 3126),
-    ("browser-fullscreen", "Fullscreen API", "Mode sans distraction et révélation de la barre en haut.", "Calliope.html", 3352),
-    ("browser-media", "matchMedia", "Thème Auto selon prefers-color-scheme.", "Calliope.html", 2057),
-    ("browser-canvas", "Canvas + Image", "Rasterisation du logo en icônes PNG 180, 192 et 512 px.", "Calliope.html", 3827),
-    ("browser-manifest", "Manifeste via URL blob:", "Métadonnées et icônes de l’application installable.", "Calliope.html", 3861),
-    ("browser-service-worker", "Service Worker API", "Enregistrement de sw.js uniquement en HTTP(S).", "Calliope.html", 3704),
-    ("browser-cache-api", "Cache Storage API", "Lecture, écriture et purge des caches du service worker.", "sw.js", 18),
-    ("browser-network", "Fetch same-origin", "Mise à jour en arrière-plan des ressources du site dans sw.js.", "sw.js", 43),
+    ("browser-local-storage", "Local Storage", "Persistance synchrone des préférences, du texte et de l’historique.", "Calliope.html", L("var raw = localStorage.getItem")),
+    ("browser-indexeddb", "IndexedDB", "Persistance asynchrone des descripteurs de fichiers.", "Calliope.html", L("indexedDB.open")),
+    ("browser-fs-access", "File System Access API", "Ouverture et réécriture des fichiers avec autorisation.", "Calliope.html", L("window.showOpenFilePicker")),
+    ("browser-download", "Blob + téléchargement", "Repli d’enregistrement et génération des fichiers exportés.", "Calliope.html", L("function download")),
+    ("browser-print", "window.print()", "Boîte d’impression utilisée pour l’export PDF.", "Calliope.html", L("window.print()")),
+    ("browser-clipboard", "Clipboard API", "Copie HTML et Markdown, avec repli execCommand.", "Calliope.html", L("function copy")),
+    ("browser-dragdrop", "Drag and Drop API", "Ouverture d’un fichier déposé et capture de son descripteur.", "Calliope.html", L("var dragDepth")),
+    ("browser-fullscreen", "Fullscreen API", "Mode sans distraction et révélation de la barre en haut.", "Calliope.html", L("function setZen")),
+    ("browser-media", "matchMedia", "Thème Auto selon prefers-color-scheme.", "Calliope.html", L("window.matchMedia")),
+    ("browser-canvas", "Canvas + Image", "Rasterisation du logo en icônes PNG 180, 192 et 512 px.", "Calliope.html", L("function rasteriser")),
+    ("browser-manifest", "Manifeste via URL blob:", "Métadonnées et icônes de l’application installable.", "Calliope.html", L("var manifeste")),
+    ("browser-service-worker", "Service Worker API", "Enregistrement de sw.js uniquement en HTTP(S).", "Calliope.html", L("function enregistrerHorsLigne")),
+    ("browser-cache-api", "Cache Storage API", "Lecture, écriture et purge des caches du service worker.", "sw.js", SW("caches.open")),
+    ("browser-network", "Fetch same-origin", "Mise à jour en arrière-plan des ressources du site dans sw.js.", "sw.js", SW("fetch(req)")),
 ]
 for browser_id, label, description, path, line in browser_nodes:
     node(browser_id, label, "browser", "navigateur", description, path=path, line=line)
@@ -317,13 +362,13 @@ for view_id, label, description in [
     ("view-double", "Vue Lecture + Édition", "Source et rendu côte à côte avec défilement synchronisé."),
     ("view-edition", "Vue Édition", "Texte Markdown seul."),
 ]:
-    node(view_id, label, "view", "interface", description, path="Calliope.html", line=3193)
+    node(view_id, label, "view", "interface", description, path="Calliope.html", line=L("function setVue"))
     edge("ui-setVue", view_id, "manages")
 for mode_id, label, description, line in [
-    ("mode-focus", "Mode Focus", "Estompe tout sauf le paragraphe courant.", 2123),
-    ("mode-hemingway", "Mode Hemingway", "Bloque effacement, coupe et annulation.", 2392),
-    ("mode-typewriter", "Mode Machine à écrire", "Garde la ligne courante centrée.", 2207),
-    ("mode-zen", "Mode Sans distraction", "Masque l’interface et demande le plein écran.", 3352),
+    ("mode-focus", "Mode Focus", "Estompe tout sauf le paragraphe courant.", L("function paragraphRange")),
+    ("mode-hemingway", "Mode Hemingway", "Bloque effacement, coupe et annulation.", L("state.hemingway &&")),
+    ("mode-typewriter", "Mode Machine à écrire", "Garde la ligne courante centrée.", L("function scrollTypewriter")),
+    ("mode-zen", "Mode Sans distraction", "Masque l’interface et demande le plein écran.", L("function setZen")),
 ]:
     node(mode_id, label, "mode", "application", description, path="Calliope.html", line=line)
 edge("render-renderHighlight", "mode-focus", "implémente")
@@ -334,11 +379,11 @@ edge("ui-setZen", "browser-fullscreen", "uses")
 edge("look-applyTheme", "browser-media", "uses")
 
 for export_id, label, description, line in [
-    ("export-md", "Export Markdown", "Enregistrement ou téléchargement du fichier .md.", 3032),
-    ("export-html", "Export HTML autonome", "Document HTML avec CSS intégré et rendu Markdown.", 3076),
-    ("export-pdf", "Export PDF", "Impression du rendu via la boîte de dialogue du navigateur.", 3101),
-    ("export-copy-html", "Copie HTML", "Rendu Markdown copié dans le presse-papiers.", 3110),
-    ("export-copy-md", "Copie Markdown", "Source du document copiée dans le presse-papiers.", 3110),
+    ("export-md", "Export Markdown", "Enregistrement ou téléchargement du fichier .md.", L("function saveMd")),
+    ("export-html", "Export HTML autonome", "Document HTML avec CSS intégré et rendu Markdown.", L("function exportHtml")),
+    ("export-pdf", "Export PDF", "Impression du rendu via la boîte de dialogue du navigateur.", L("function exportPdf")),
+    ("export-copy-html", "Copie HTML", "Rendu Markdown copié dans le presse-papiers.", L("function copy")),
+    ("export-copy-md", "Copie Markdown", "Source du document copiée dans le presse-papiers.", L("function copy")),
 ]:
     node(export_id, label, "export", "exports", description, path="Calliope.html", line=line)
 edge("files-saveMd", "export-md", "produces")
@@ -572,14 +617,14 @@ edge("module-test", "store-doc", "saves")
 edge("module-test", "store-doc", "restores")
 
 ai_methods = [
-    ("ai-lire", "lire()", "Renvoie le Markdown courant.", "ui-editor", "reads", 3897),
-    ("ai-nom", "nom()", "Renvoie le nom du document.", "state-app", "reads", 3898),
-    ("ai-ecrire", "ecrire(texte, nom, options)", "Remplace le document, sauf si des modifications non enregistrées sont présentes sans remplacer: true.", "files-loadText", "calls", 3899),
-    ("ai-inserer", "inserer(texte)", "Insère du texte au curseur via la pile d’annulation native.", "input-insert", "calls", 3909),
-    ("ai-ajouter", "ajouter(texte)", "Ajoute du texte à la fin du document.", "input-insert", "calls", 3910),
-    ("ai-html", "html()", "Renvoie le rendu HTML du document courant.", "api-markdown", "calls", 3915),
-    ("ai-enregistrer", "enregistrer()", "Déclenche l’enregistrement du fichier Markdown.", "files-saveMd", "calls", 3916),
-    ("ai-aide", "aide()", "Renvoie le contenu du guide #guide-agents.", "module-guide", "reads", 3917),
+    ("ai-lire", "lire()", "Renvoie le Markdown courant.", "ui-editor", "reads", L("lire: function")),
+    ("ai-nom", "nom()", "Renvoie le nom du document.", "state-app", "reads", L("nom: function")),
+    ("ai-ecrire", "ecrire(texte, nom, options)", "Remplace le document, sauf si des modifications non enregistrées sont présentes sans remplacer: true.", "files-loadText", "calls", L("ecrire: function")),
+    ("ai-inserer", "inserer(texte)", "Insère du texte au curseur via la pile d’annulation native.", "input-insert", "calls", L("inserer: function")),
+    ("ai-ajouter", "ajouter(texte)", "Ajoute du texte à la fin du document.", "input-insert", "calls", L("ajouter: function")),
+    ("ai-html", "html()", "Renvoie le rendu HTML du document courant.", "api-markdown", "calls", L("html: function")),
+    ("ai-enregistrer", "enregistrer()", "Déclenche l’enregistrement du fichier Markdown.", "files-saveMd", "calls", L("enregistrer: function")),
+    ("ai-aide", "aide()", "Renvoie le contenu du guide #guide-agents.", "module-guide", "reads", L("aide: function")),
 ]
 for method_id, label, description, target, kind, line in ai_methods:
     node(method_id, label, "method", "ia", description, path="Calliope.html", line=line)
@@ -587,6 +632,59 @@ for method_id, label, description, target, kind, line in ai_methods:
     edge(method_id, target, kind)
 edge("ai-ecrire", "state-app", "reads", "state.dirty")
 edge("ai-ecrire", "state-handle", "writes", "handle = null")
+
+node("module-tauri", "Wrapper natif Tauri", "module", "desktop", "Commandes Rust, dialogues natifs et réception des fichiers ouverts par l’OS.", path="src-tauri/src/main.rs", line=1, endLine=len(tauri_lines))
+edge("file-tauri-main", "module-tauri", "contains")
+edge("file-tauri-config", "module-tauri", "configure")
+edge("file-tauri-config", "file-calliope", "embarque")
+edge("file-package", "module-tauri", "compile")
+edge("file-cargo", "module-tauri", "définit les dépendances")
+edge("file-desktop-workflow", "module-tauri", "compile")
+edge("file-desktop-workflow", "file-tauri-config", "utilise")
+edge("file-desktop-test", "module-desktop-bridge", "tests")
+edge("file-desktop-test", "file-calliope", "teste")
+edge("file-package", "file-desktop-test", "exécute")
+
+tauri_functions = [
+    ("tauri-is_markdown", "is_markdown()", "Accepte uniquement les extensions Markdown.", "fn is_markdown"),
+    ("tauri-file_descriptor", "file_descriptor()", "Construit le chemin et le nom affichés d’un fichier.", "fn file_descriptor"),
+    ("tauri-queue_file", "queue_file()", "Lit un fichier et alimente la file partagée avec le frontend.", "fn queue_file"),
+    ("tauri-take_pending_files", "take_pending_files()", "Commande IPC qui vide la file des fichiers et des erreurs.", "fn take_pending_files"),
+    ("tauri-open_desktop_file", "open_desktop_file()", "Ouvre le dialogue natif de sélection Markdown.", "async fn open_desktop_file"),
+    ("tauri-save_desktop_file", "save_desktop_file()", "Réécrit le fichier natif courant.", "fn save_desktop_file"),
+    ("tauri-save_desktop_file_as", "save_desktop_file_as()", "Ouvre le dialogue Enregistrer sous puis écrit le fichier choisi.", "async fn save_desktop_file_as"),
+    ("tauri-handle_run_event", "handle_run_event()", "Reçoit RunEvent::Opened sur macOS.", "fn handle_run_event"),
+]
+for function_id, label, description, anchor in tauri_functions:
+    node(function_id, label, "function", "desktop", description, path="src-tauri/src/main.rs", line=R(anchor), module="module-tauri")
+    edge("module-tauri", function_id, "contains")
+
+node("data-markdown-association", "Association .md / .markdown", "data", "desktop", "Declaration text/markdown avec rôle Editor et rang Default.", path="src-tauri/tauri.conf.json", line=C('"fileAssociations"'))
+edge("file-tauri-config", "data-markdown-association", "declares")
+edge("data-markdown-association", "tauri-is_markdown", "mêmes extensions")
+edge("module-desktop-bridge", "api-tauri", "utilise")
+edge("module-tauri", "api-tauri", "expose")
+edge("desktop-desktopInvoke", "api-tauri", "utilise")
+edge("api-tauri", "tauri-take_pending_files", "invoque")
+edge("api-tauri", "tauri-open_desktop_file", "invoque")
+edge("api-tauri", "tauri-save_desktop_file", "invoque")
+edge("api-tauri", "tauri-save_desktop_file_as", "invoque")
+edge("desktop-openDesktopFile", "files-loadText", "calls")
+edge("desktop-openDesktopFile", "state-desktop-path", "writes")
+edge("desktop-refreshDesktopFiles", "desktop-openDesktopFile", "calls")
+edge("desktop-refreshDesktopFiles", "tauri-take_pending_files", "invoque")
+edge("desktop-saveDesktopFile", "tauri-save_desktop_file", "invoque")
+edge("desktop-saveDesktopFile", "tauri-save_desktop_file_as", "invoque")
+edge("desktop-saveDesktopFile", "state-desktop-path", "reads")
+edge("desktop-saveDesktopFile", "state-desktop-path", "writes")
+edge("desktop-initDesktop", "desktop-refreshDesktopFiles", "calls")
+edge("files-openFile", "desktop-desktopInvoke", "calls")
+edge("files-saveMd", "desktop-saveDesktopFile", "calls")
+edge("files-loadText", "state-desktop-path", "writes", "réinitialise")
+edge("module-startup", "desktop-initDesktop", "calls")
+edge("tauri-queue_file", "desktop-refreshDesktopFiles", "triggers", "calliope://files-pending")
+edge("tauri-handle_run_event", "tauri-queue_file", "calls", "macOS RunEvent::Opened")
+edge("tauri-open_desktop_file", "tauri-queue_file", "calls")
 
 missing = sorted({endpoint for item in edges for endpoint in (item["source"], item["target"]) if endpoint not in node_ids})
 if missing:
@@ -608,13 +706,17 @@ except (OSError, subprocess.CalledProcessError):
 def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
+
+total_function_count = sum(1 for item in nodes if item["type"] == "function")
+rust_function_count = sum(1 for item in nodes if item["type"] == "function" and item.get("path", "").endswith(".rs"))
+
 graph = {
     "meta": {
         "name": "Calliope — graphe complet de l’application",
         "version": version_match.group(1) if version_match else "inconnue",
         "commit": commit,
         "generatedAt": datetime.now(timezone.utc).isoformat(),
-        "scope": "Fichiers de l’application, modules, toutes les fonctions déclarées, principaux appels directs, événements DOM, données, stockages, API navigateur, exports, API IA, tests et liens.",
+        "scope": "Fichiers de l’application, modules, fonctions JavaScript et Rust, principaux appels directs, événements DOM, IPC Tauri, données, stockages, API navigateur, exports, API IA, tests et liens.",
         "notes": [
             "Les fonctions anonymes et callbacks sont rattachés à leur module plutôt qu’à des nœuds séparés.",
             "Les liens et images sont ceux du document Markdown ; ils ne sont pas nécessaires au fonctionnement de l’éditeur.",
@@ -623,9 +725,17 @@ graph = {
         "sources": {
             "Calliope.html": {"sha256": sha256(CALLIOPE)},
             "sw.js": {"sha256": sha256(SERVICE_WORKER)},
+            "src-tauri/src/main.rs": {"sha256": sha256(TAURI_MAIN)},
+            "src-tauri/tauri.conf.json": {"sha256": sha256(TAURI_CONFIG)},
         },
         "cache": cache_match.group(1) if cache_match else "inconnu",
-        "counts": {"nodes": len(nodes), "edges": len(edges), "functions": function_count},
+        "counts": {
+            "nodes": len(nodes),
+            "edges": len(edges),
+            "functions": total_function_count,
+            "javascriptFunctions": function_count,
+            "rustFunctions": rust_function_count,
+        },
         "types": [{"id": value, "label": label} for value, label in TYPES],
         "groups": [{"id": value, "label": label} for value, label in GROUPS],
     },
@@ -688,12 +798,13 @@ Ouvrir **`index.html`** dans un navigateur. La visualisation fonctionne en `file
 | Nœuds | {len(nodes)} |
 | Relations | {len(edges)} |
 | Fonctions déclarées extraites de `Calliope.html` | {function_count} |
+| Fonctions Rust du wrapper desktop | {rust_function_count} |
 
 | Type | Quantité |
 |---|---:|
 {type_rows}
 
-Le graphe couvre les fichiers de l’application, les modules, toutes les fonctions déclarées, les principaux appels directs, les événements DOM, les vues et modes, les flux de données, les stockages, les API navigateur, les exports, l’API `window.calliope`, le test d’alignement et les liens internes/externes. Les fonctions anonymes et callbacks sont rattachés à leur module plutôt qu’à des nœuds individuels.
+Le graphe couvre les fichiers de l’application, les modules, les fonctions JavaScript et Rust, les principaux appels directs, les événements DOM, les appels IPC Tauri, les vues et modes, les flux de données, les stockages, les API navigateur, les exports, l’API `window.calliope`, le test d’alignement et les liens internes/externes. Les fonctions anonymes et callbacks sont rattachés à leur module plutôt qu’à des nœuds individuels.
 
 ## Fichiers
 
@@ -711,7 +822,7 @@ Depuis la racine du dépôt :
 python3 graph/generate.py
 ```
 
-Le générateur relit `Calliope.html` et `sw.js`, extrait les déclarations de fonctions avec leurs numéros de ligne, valide les extrémités de chaque relation et réécrit `graph.json`, `graph-data.js`, `calliope.mmd` et ce README. Après un déplacement important des sections, vérifier aussi les bornes de modules déclarées dans `generate.py`.
+Le générateur relit `Calliope.html`, `sw.js`, `src-tauri/src/main.rs` et `src-tauri/tauri.conf.json`. Il localise les sections et les références par ancres textuelles, extrait les fonctions JavaScript avec leurs numéros de ligne, valide les extrémités de chaque relation et réécrit `graph.json`, `graph-data.js`, `calliope.mmd` et ce README.
 
 ## Instantané
 
@@ -720,9 +831,11 @@ Le générateur relit `Calliope.html` et `sw.js`, extrait les déclarations de f
 - Cache PWA : **`{graph['meta']['cache']}`**
 - SHA-256 de `Calliope.html` : **`{graph['meta']['sources']['Calliope.html']['sha256']}`**
 - SHA-256 de `sw.js` : **`{graph['meta']['sources']['sw.js']['sha256']}`**
+- SHA-256 de `src-tauri/src/main.rs` : **`{graph['meta']['sources']['src-tauri/src/main.rs']['sha256']}`**
+- SHA-256 de `src-tauri/tauri.conf.json` : **`{graph['meta']['sources']['src-tauri/tauri.conf.json']['sha256']}`**
 
 Les liens et images présents dans un document Markdown sont représentés séparément : ils dépendent du contenu utilisateur et ne sont pas requis par l’éditeur. Le service worker effectue les seules requêtes réseau de l’application elle-même, limitées à la même origine.
 """
 (OUT / "README.md").write_text(readme, encoding="utf-8")
 
-print(f"Graphe généré : {len(nodes)} nœuds, {len(edges)} relations, {function_count} fonctions.")
+print(f"Graphe généré : {len(nodes)} nœuds, {len(edges)} relations, {total_function_count} fonctions ({function_count} JavaScript, {rust_function_count} Rust).")

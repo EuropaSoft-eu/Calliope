@@ -9,6 +9,12 @@ flowchart LR
     file_license["LICENSE"]
     file_gitignore[".gitignore"]
     file_memory[".memoire/journal.md"]
+    file_package["package.json"]
+    file_cargo["src-tauri/Cargo.toml"]
+    file_tauri_main["src-tauri/src/main.rs"]
+    file_tauri_config["src-tauri/tauri.conf.json"]
+    file_desktop_workflow[".github/workflows/desktop.yml"]
+    file_desktop_test["scripts/test-desktop-bridge.mjs"]
     module_css["app.css"]
     module_guide["#guide-agents"]
     module_icons["Jeu d’icônes SVG"]
@@ -27,6 +33,7 @@ flowchart LR
     module_input["5. Saisie et formatage"]
     module_recents["6. Documents récents"]
     module_files["7. Fichiers et exports"]
+    module_desktop_bridge["Pont desktop JavaScript"]
     module_ui["8. Interface et dialogues"]
     module_tooltips["9. Bulles d’aide"]
     module_sample["10. Document d’exemple"]
@@ -111,6 +118,12 @@ flowchart LR
     files_download["download()"]
     files_saveMd["saveMd()"]
     files_saveAs["saveAs()"]
+    desktop_desktopError["desktopError()"]
+    desktop_desktopInvoke["desktopInvoke()"]
+    desktop_openDesktopFile["openDesktopFile()"]
+    desktop_refreshDesktopFiles["refreshDesktopFiles()"]
+    desktop_saveDesktopFile["saveDesktopFile()"]
+    desktop_initDesktop["initDesktop()"]
     files_firstHeading["firstHeading()"]
     files_exportHtml["exportHtml()"]
     files_exportPdf["exportPdf()"]
@@ -170,8 +183,10 @@ flowchart LR
     ui_logo["Logo vectoriel"]
     state_app["state"]
     state_handle["handle"]
+    state_desktop_path["desktopPath"]
     data_infos["INFOS"]
     data_sample["SAMPLE"]
+    api_tauri["window.__TAURI__"]
     store_prefs["localStorage calliope:prefs"]
     store_doc["localStorage calliope:doc"]
     store_name["localStorage calliope:name"]
@@ -220,6 +235,16 @@ flowchart LR
     ai_html["html()"]
     ai_enregistrer["enregistrer()"]
     ai_aide["aide()"]
+    module_tauri["Wrapper natif Tauri"]
+    tauri_is_markdown["is_markdown()"]
+    tauri_file_descriptor["file_descriptor()"]
+    tauri_queue_file["queue_file()"]
+    tauri_take_pending_files["take_pending_files()"]
+    tauri_open_desktop_file["open_desktop_file()"]
+    tauri_save_desktop_file["save_desktop_file()"]
+    tauri_save_desktop_file_as["save_desktop_file_as()"]
+    tauri_handle_run_event["handle_run_event()"]
+    data_markdown_association["Association .md / .markdown"]
     file_calliope -.->|"contains"| module_css
     file_calliope -.->|"contains"| module_guide
     file_calliope -.->|"contains"| module_icons
@@ -238,6 +263,7 @@ flowchart LR
     module_app -.->|"contains"| module_input
     module_app -.->|"contains"| module_recents
     module_app -.->|"contains"| module_files
+    module_files -.->|"contains"| module_desktop_bridge
     module_app -.->|"contains"| module_ui
     module_app -.->|"contains"| module_tooltips
     module_app -.->|"contains"| module_sample
@@ -322,6 +348,12 @@ flowchart LR
     module_files -.->|"contains"| files_download
     module_files -.->|"contains"| files_saveMd
     module_files -.->|"contains"| files_saveAs
+    module_desktop_bridge -.->|"contains"| desktop_desktopError
+    module_desktop_bridge -.->|"contains"| desktop_desktopInvoke
+    module_desktop_bridge -.->|"contains"| desktop_openDesktopFile
+    module_desktop_bridge -.->|"contains"| desktop_refreshDesktopFiles
+    module_desktop_bridge -.->|"contains"| desktop_saveDesktopFile
+    module_desktop_bridge -.->|"contains"| desktop_initDesktop
     module_files -.->|"contains"| files_firstHeading
     module_files -.->|"contains"| files_exportHtml
     module_files -.->|"contains"| files_exportPdf
@@ -663,6 +695,49 @@ flowchart LR
     ai_aide -->|"reads"| module_guide
     ai_ecrire -->|"state.dirty"| state_app
     ai_ecrire -->|"handle = null"| state_handle
+    file_tauri_main -.->|"contains"| module_tauri
+    file_tauri_config -->|"configure"| module_tauri
+    file_tauri_config -->|"embarque"| file_calliope
+    file_package -->|"compile"| module_tauri
+    file_cargo -->|"définit les dépendances"| module_tauri
+    file_desktop_workflow -->|"compile"| module_tauri
+    file_desktop_workflow -->|"utilise"| file_tauri_config
+    file_desktop_test -->|"tests"| module_desktop_bridge
+    file_desktop_test -->|"teste"| file_calliope
+    file_package -->|"exécute"| file_desktop_test
+    module_tauri -.->|"contains"| tauri_is_markdown
+    module_tauri -.->|"contains"| tauri_file_descriptor
+    module_tauri -.->|"contains"| tauri_queue_file
+    module_tauri -.->|"contains"| tauri_take_pending_files
+    module_tauri -.->|"contains"| tauri_open_desktop_file
+    module_tauri -.->|"contains"| tauri_save_desktop_file
+    module_tauri -.->|"contains"| tauri_save_desktop_file_as
+    module_tauri -.->|"contains"| tauri_handle_run_event
+    file_tauri_config -->|"declares"| data_markdown_association
+    data_markdown_association -->|"mêmes extensions"| tauri_is_markdown
+    module_desktop_bridge -->|"utilise"| api_tauri
+    module_tauri -->|"expose"| api_tauri
+    desktop_desktopInvoke -->|"utilise"| api_tauri
+    api_tauri -->|"invoque"| tauri_take_pending_files
+    api_tauri -->|"invoque"| tauri_open_desktop_file
+    api_tauri -->|"invoque"| tauri_save_desktop_file
+    api_tauri -->|"invoque"| tauri_save_desktop_file_as
+    desktop_openDesktopFile -->|"calls"| files_loadText
+    desktop_openDesktopFile -->|"writes"| state_desktop_path
+    desktop_refreshDesktopFiles -->|"calls"| desktop_openDesktopFile
+    desktop_refreshDesktopFiles -->|"invoque"| tauri_take_pending_files
+    desktop_saveDesktopFile -->|"invoque"| tauri_save_desktop_file
+    desktop_saveDesktopFile -->|"invoque"| tauri_save_desktop_file_as
+    desktop_saveDesktopFile -->|"reads"| state_desktop_path
+    desktop_saveDesktopFile -->|"writes"| state_desktop_path
+    desktop_initDesktop -->|"calls"| desktop_refreshDesktopFiles
+    files_openFile -->|"calls"| desktop_desktopInvoke
+    files_saveMd -->|"calls"| desktop_saveDesktopFile
+    files_loadText -->|"réinitialise"| state_desktop_path
+    module_startup -->|"calls"| desktop_initDesktop
+    tauri_queue_file -->|"calliope://files-pending"| desktop_refreshDesktopFiles
+    tauri_handle_run_event -->|"macOS RunEvent::Opened"| tauri_queue_file
+    tauri_open_desktop_file -->|"calls"| tauri_queue_file
     classDef file stroke-width:1px;
     classDef module stroke-width:1px;
     classDef function stroke-width:1px;
@@ -688,6 +763,12 @@ flowchart LR
     class file_license file;
     class file_gitignore file;
     class file_memory file;
+    class file_package file;
+    class file_cargo file;
+    class file_tauri_main file;
+    class file_tauri_config file;
+    class file_desktop_workflow file;
+    class file_desktop_test file;
     class module_css module;
     class module_guide module;
     class module_icons module;
@@ -706,6 +787,7 @@ flowchart LR
     class module_input module;
     class module_recents module;
     class module_files module;
+    class module_desktop_bridge module;
     class module_ui module;
     class module_tooltips module;
     class module_sample module;
@@ -790,6 +872,12 @@ flowchart LR
     class files_download function;
     class files_saveMd function;
     class files_saveAs function;
+    class desktop_desktopError function;
+    class desktop_desktopInvoke function;
+    class desktop_openDesktopFile function;
+    class desktop_refreshDesktopFiles function;
+    class desktop_saveDesktopFile function;
+    class desktop_initDesktop function;
     class files_firstHeading function;
     class files_exportHtml function;
     class files_exportPdf function;
@@ -849,8 +937,10 @@ flowchart LR
     class ui_logo ui;
     class state_app state;
     class state_handle state;
+    class state_desktop_path state;
     class data_infos data;
     class data_sample data;
+    class api_tauri api;
     class store_prefs storage;
     class store_doc storage;
     class store_name storage;
@@ -899,3 +989,13 @@ flowchart LR
     class ai_html method;
     class ai_enregistrer method;
     class ai_aide method;
+    class module_tauri module;
+    class tauri_is_markdown function;
+    class tauri_file_descriptor function;
+    class tauri_queue_file function;
+    class tauri_take_pending_files function;
+    class tauri_open_desktop_file function;
+    class tauri_save_desktop_file function;
+    class tauri_save_desktop_file_as function;
+    class tauri_handle_run_event function;
+    class data_markdown_association data;

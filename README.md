@@ -19,7 +19,7 @@ vous écrivez dans la seconde.
 ## Autonome et portable
 
 - **Un seul fichier** : `Calliope.html` contient toute l'application.
-- **Zéro dépendance** : ni framework, ni bibliothèque, ni ressource externe.
+- **Zéro dépendance pour le fichier autonome** : ni framework, ni bibliothèque, ni ressource externe.
 - **Hors ligne** : téléchargé, il s'ouvre d'un double-clic, sans connexion.
 - **Portable** : copiez-le sur une clé USB, envoyez-le par courriel — il fonctionne
   partout où il y a un navigateur.
@@ -43,6 +43,39 @@ est publiée.
 
 > Ouvert par double-clic (fichier téléchargé), Calliope fonctionne pleinement mais ne
 > peut pas s'installer : les navigateurs réservent l'installation aux sites en ligne.
+
+## Applications de bureau
+
+Calliope est également packagée avec **Tauri** pour **macOS** (binaire universel Intel et
+Apple Silicon), **Windows x64** et **Linux x64**. Le [workflow desktop](.github/workflows/desktop.yml)
+produit les applications et installers comme artefacts GitHub Actions : `.app` / `.dmg`,
+installers NSIS / MSI, AppImage / `.deb`. Il ne publie aucune release automatiquement.
+
+Dans la version desktop, **Ouvrir** utilise le dialogue natif du système, `Ctrl/Cmd+S`
+réécrit le fichier ouvert et **Enregistrer sous** permet de choisir un nouveau chemin.
+
+### Choisir Calliope pour ouvrir les Markdown
+
+Les installers déclarent les extensions **`.md`** et **`.markdown`** avec le type MIME
+`text/markdown`. L'extension `.txt` n'est pas associée, pour ne pas prendre en charge tous
+les fichiers texte. Après installation :
+
+| Système | Définir Calliope comme application par défaut |
+|---|---|
+| **Windows** | Clic droit sur un `.md` → *Ouvrir avec* → *Choisir une autre application* → **Calliope** → *Toujours* |
+| **macOS** | Clic droit sur un `.md` → *Lire les informations* → *Ouvrir avec* → **Calliope** → *Tout modifier…* |
+| **Linux** | Installer de préférence le `.deb`, puis clic droit → *Ouvrir avec une autre application* → **Calliope** → *Définir comme application par défaut* |
+
+Le système peut demander une confirmation : Calliope ne change jamais silencieusement
+l'application par défaut. Sous Linux, l'AppImage ne modifie pas toujours les associations
+système ; le paquet `.deb` est recommandé pour cet usage. Les dialogues natifs Linux
+utilisent `xdg-desktop-portal`, déclaré comme dépendance du `.deb`.
+
+> **Builds non signés :** les artefacts actuels ne sont ni signés ni notariés. macOS et
+> Windows peuvent donc afficher un avertissement. Une distribution publique nécessitera
+> vos certificats et la notarisation macOS. Sous Windows, l'installer peut télécharger
+> WebView2 si le système ne l'a pas déjà. Les builds desktop n'ont pas encore de mécanisme
+> de mise à jour automatique.
 
 ## Ce qu'on peut faire
 

@@ -2,12 +2,20 @@
 
 Mémoire de suivi : une entrée par modification, la plus récente en haut.
 
+## 2026-12-31 — Applications de bureau Tauri
+
+- Ajout d’un wrapper Tauri 2.13.1 pour macOS universel, Windows x64 et Linux x64. `Calliope.html` reste la source unique embarquée ; le pont desktop est inactif dans les navigateurs.
+- Ouverture native des `.md` / `.markdown` par arguments Windows/Linux et `RunEvent::Opened` sur macOS, file d’attente commune, dialogues `rfd`, enregistrement sur le même chemin et Enregistrer sous. Associations `text/markdown` avec rôle `Editor` ; `.txt` volontairement exclu.
+- Ajout des icônes natives, du code de mise à jour MSI stable, des tests du pont JavaScript et d’un workflow GitHub Actions publiant les installers comme artefacts, sans release ni signature.
+- Testé : `cargo check`, deux tests Rust, `npm run test:desktop`, build Tauri Linux debug et paquet `.deb`. Le fichier `.desktop` généré contient `Exec=calliope %F` et `MimeType=text/markdown`.
+- Test réel sous Xvfb local sans TCP : ouverture d’un `.md` passé en argument, saisie clavier dans la WebView et `Ctrl+S` ; le fichier a bien été réécrit. Les builds macOS et Windows ont ensuite été validés par la CI le 2026-12-31.
+
 ## 2026-12-30 — Graphe complet de l’application
 
 - Ajout du dossier `graph/` : cartographie interactive hors ligne, données JSON, copie chargeable en `file://`, diagramme Mermaid et générateur Python sans dépendance.
-- Le graphe couvre 221 nœuds et 443 relations : fichiers, modules, 116 fonctions déclarées, principaux appels, événements DOM, stockages, API navigateur, exports, API IA, tests et liens.
-- `generate.py` relit `Calliope.html` et `sw.js`, extrait les fonctions avec leurs lignes, valide les relations et synchronise les artefacts. Ouvrir `graph/index.html` pour explorer le graphe.
-- Testé : génération, syntaxe Python et JavaScript, cohérence JSON, références de lignes, liens locaux, IDs DOM et test d’exécution Node avec DOM simulé (vues, recherche, détails et layout). Navigateur headless indisponible : pas de contrôle visuel dans un vrai navigateur.
+- Le graphe couvre 246 nœuds et 493 relations : fichiers, modules, 122 fonctions JavaScript et 8 fonctions Rust, principaux appels et IPC Tauri, événements DOM, stockages, API navigateur, exports, API IA, tests et liens.
+- `generate.py` localise les sections par ancres et relit `Calliope.html`, `sw.js`, `src-tauri/src/main.rs` et `src-tauri/tauri.conf.json`, puis valide les relations et synchronise les artefacts. Ouvrir `graph/index.html` pour explorer le graphe.
+- Testé : génération, syntaxe Python et JavaScript, cohérence JSON, références de lignes, liens locaux, IDs DOM et tests d’exécution Node avec DOM simulé (vues, groupe Desktop, recherche Rust, détails et layout). Navigateur headless indisponible : pas de contrôle visuel dans un vrai navigateur.
 
 ## 2026-10-27 — Nouveau logo : plume (v1.2.1)
 

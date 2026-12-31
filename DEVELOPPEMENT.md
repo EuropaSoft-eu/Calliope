@@ -26,6 +26,10 @@ markup             barre de titre, barre de mise en forme, éditeur, aperçu, ba
 | `README.md` | Présentation pour l'utilisateur |
 | `DEVELOPPEMENT.md` | Ce document |
 | `.memoire/` | Journal de suivi des modifications (fichier de projet) |
+| `package.json` | CLI Tauri verrouillé et scripts de build/test desktop |
+| `src-tauri/` | Wrapper Rust, configuration, permissions et icônes natives |
+| `scripts/test-desktop-bridge.mjs` | Tests du pont JavaScript avec API Tauri simulée |
+| `.github/workflows/desktop.yml` | Builds macOS, Windows et Linux en artefacts CI |
 
 ## Servir en local
 
@@ -38,6 +42,53 @@ python3 -m http.server 8765
 
 Puis ouvrir `http://localhost:8765/Calliope.html`. `localhost` compte comme une
 origine sûre : l'application y est installable.
+
+## Application de bureau (Tauri)
+
+`Calliope.html` reste la source unique du frontend : `build.frontendDist` embarque directement
+ce fichier, sans copie générée. Le pont desktop est désactivé tant que `window.__TAURI__`
+est absent ; le fonctionnement navigateur et `file://` reste inchangé.
+
+Prérequis : **Node.js 22**, **Rust 1.92 ou plus récent** et les bibliothèques système
+listées dans le workflow pour Linux.
+
+```bash
+npm ci
+npm run dev
+npm run test:desktop
+npm run build
+```
+
+Pour ne produire que le paquet Debian sur Linux :
+
+```bash
+npm run build -- --bundles deb
+```
+
+- Windows et Linux transmettent les fichiers ouverts comme arguments du processus ; macOS
+  utilise `RunEvent::Opened`. Les chemins aboutissent dans une file Rust commune.
+  L'événement `calliope://files-pending` et la commande `take_pending_files` permettent au
+  frontend de les consommer sans perte au démarrage.
+- `open_desktop_file`, `save_desktop_file` et `save_desktop_file_as` utilisent les dialogues
+  natifs `rfd`. Seules les extensions `.md` et `.markdown` sont acceptées par le wrapper.
+- `bundle.fileAssociations` déclare `text/markdown` avec le rôle `Editor`. Le système
+  demande généralement à l'utilisateur de confirmer le choix par défaut.
+- Les icônes viennent de `src-tauri/icons/source.svg`. Les régénérer avec `npm run icons`.
+- Le code de mise à jour MSI est fixe dans `bundle.windows.wix.upgradeCode` ; ne pas le
+  changer entre les versions.
+
+Vérifications locales :
+
+```bash
+npm run test:desktop
+cargo fmt --manifest-path src-tauri/Cargo.toml -- --check
+cargo test --manifest-path src-tauri/Cargo.toml
+cargo check --manifest-path src-tauri/Cargo.toml
+```
+
+Le workflow compile un binaire macOS universel, Windows x64 et Linux x64, puis téléverse
+les bundles comme artefacts retenus 14 jours. Il ne crée ni release ni paquet signé. Les
+certificats et secrets de signature ne doivent pas être commités.
 
 ## Installation (PWA)
 
