@@ -2,8 +2,8 @@
   "meta": {
     "name": "Calliope — graphe complet de l’application",
     "version": "1.2.1",
-    "commit": "5bc02df",
-    "generatedAt": "2026-12-31T09:26:22.166421+00:00",
+    "commit": "3f65186",
+    "generatedAt": "2026-12-31T09:26:38.137996+00:00",
     "scope": "Fichiers de l’application, modules, fonctions JavaScript et Rust, principaux appels directs, événements DOM, IPC Tauri, données, stockages, API navigateur, exports, API IA, tests et liens.",
     "notes": [
       "Les fonctions anonymes et callbacks sont rattachés à leur module plutôt qu’à des nœuds séparés.",
