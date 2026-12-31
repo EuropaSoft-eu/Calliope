@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cartographie interactive et hors ligne de l’application Calliope.">
+  <title>Calliope — Graphe de l’application</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="graph-data.js" defer></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Cartographie du code</p>
+      <h1>Calliope</h1>
+      <p id="subtitle" class="subtitle">Chargement du graphe…</p>
+    </div>
+    <div class="summary" aria-live="polite">
+      <strong id="visible-count">0</strong>
+      <span id="total-count">nœuds visibles</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Filtres du graphe">
+      <label class="search-label" for="search">Rechercher</label>
+      <input id="search" class="search" type="search" placeholder="Fonction, fichier, API…" autocomplete="off">
+
+      <section class="filter-section">
+        <h2>Vue</h2>
+        <div class="preset-list">
+          <button type="button" data-preset="architecture" class="active">Architecture</button>
+          <button type="button" data-preset="complete">Complet</button>
+          <button type="button" data-preset="editing">Flux d’édition</button>
+          <button type="button" data-preset="files">Fichiers &amp; PWA</button>
+        </div>
+      </section>
+
+      <section class="filter-section">
+        <div class="section-heading">
+          <h2>Types</h2>
+          <button type="button" id="toggle-types" class="text-button">Tous</button>
+        </div>
+        <div id="type-filters" class="filter-list"></div>
+      </section>
+
+      <section class="filter-section">
+        <div class="section-heading">
+          <h2>Groupes</h2>
+          <button type="button" id="toggle-groups" class="text-button">Tous</button>
+        </div>
+        <div id="group-filters" class="filter-list"></div>
+      </section>
+
+      <button type="button" id="reset" class="reset-button">Réinitialiser</button>
+
+      <details class="help">
+        <summary>Commandes</summary>
+        <ul>
+          <li>Molette : zoom</li>
+          <li>Fond glissé : déplacement</li>
+          <li>Nœud glissé : repositionnement</li>
+          <li>Clic : détails et voisins</li>
+          <li>Entrée : sélectionner au clavier</li>
+        </ul>
+      </details>
+    </aside>
+
+    <main class="graph-panel">
+      <div class="graph-toolbar">
+        <span id="filter-status" aria-live="polite"></span>
+        <div class="zoom-controls" aria-label="Contrôles de zoom">
+          <button type="button" id="zoom-out" title="Zoom arrière" aria-label="Zoom arrière">−</button>
+          <button type="button" id="zoom-in" title="Zoom avant" aria-label="Zoom avant">+</button>
+          <button type="button" id="fit">Ajuster</button>
+        </div>
+      </div>
+      <div id="graph-container" class="graph-container">
+        <svg id="graph" role="img" aria-label="Graphe orienté des composants et relations de Calliope">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" class="arrow-head"></path>
+            </marker>
+          </defs>
+          <g id="viewport">
+            <g id="edges"></g>
+            <g id="nodes"></g>
+          </g>
+        </svg>
+        <p id="empty" class="empty" hidden>Aucun nœud ne correspond aux filtres.</p>
+      </div>
+    </main>
+
+    <aside class="details" aria-label="Détails du nœud sélectionné">
+      <h2>Détails</h2>
+      <div id="details-content">
+        <p class="muted">Sélectionnez un nœud pour afficher sa source, sa description et ses relations.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <span>Documentation générée localement, sans dépendance.</span>
+    <nav aria-label="Ressources du graphe">
+      <a href="graph.json">JSON</a>
+      <a href="calliope.mmd">Mermaid</a>
+      <a href="README.md">Guide</a>
+      <a href="../Calliope.html">Application</a>
+    </nav>
+  </footer>
+</body>
+</html>

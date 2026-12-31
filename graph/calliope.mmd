@@ -1,0 +1,1001 @@
+flowchart LR
+    file_calliope["Calliope.html"]
+    file_index["index.html"]
+    file_sw["sw.js"]
+    file_readme["README.md"]
+    file_dev["DEVELOPPEMENT.md"]
+    file_appinfo["AppInfo.json"]
+    file_llms["llms.txt"]
+    file_license["LICENSE"]
+    file_gitignore[".gitignore"]
+    file_memory[".memoire/journal.md"]
+    file_package["package.json"]
+    file_cargo["src-tauri/Cargo.toml"]
+    file_tauri_main["src-tauri/src/main.rs"]
+    file_tauri_config["src-tauri/tauri.conf.json"]
+    file_desktop_workflow[".github/workflows/desktop.yml"]
+    file_desktop_test["scripts/test-desktop-bridge.mjs"]
+    module_css["app.css"]
+    module_guide["#guide-agents"]
+    module_icons["Jeu d’icônes SVG"]
+    module_header["Barre de titre"]
+    module_toolbar["Barre de mise en forme"]
+    module_main["Zone principale"]
+    module_status["Barre d’état"]
+    module_export_css["export-style.js"]
+    module_markdown["markdown.js"]
+    module_highlighter["highlight.js"]
+    module_app["app.js"]
+    module_prefs["1. Préférences persistantes"]
+    module_look["2. Apparence et modes"]
+    module_render["3. Rendu"]
+    module_scroll["4. Défilement"]
+    module_input["5. Saisie et formatage"]
+    module_recents["6. Documents récents"]
+    module_files["7. Fichiers et exports"]
+    module_desktop_bridge["Pont desktop JavaScript"]
+    module_ui["8. Interface et dialogues"]
+    module_tooltips["9. Bulles d’aide"]
+    module_sample["10. Document d’exemple"]
+    module_pwa["11. Identité et installation"]
+    module_ai["11 bis. API pour agents IA"]
+    module_startup["12. Démarrage"]
+    module_test["Test d’alignement"]
+    module_sw["Service worker"]
+    markdown_escapeHtml["escapeHtml()"]
+    markdown_safeUrl["safeUrl()"]
+    markdown_slugify["slugify()"]
+    markdown_inline["inline()"]
+    markdown_indentOf["indentOf()"]
+    markdown_isBlockStart["isBlockStart()"]
+    markdown_marquerLigne["marquerLigne()"]
+    markdown_parse["parse()"]
+    markdown_push["push()"]
+    markdown_parseList["parseList()"]
+    markdown_render["render()"]
+    highlighter_esc["esc()"]
+    highlighter_p["p()"]
+    highlighter_inlineHl["inlineHl()"]
+    highlighter_line["line()"]
+    highlighter_render["render()"]
+    prefs_loadPrefs["loadPrefs()"]
+    prefs_savePrefs["savePrefs()"]
+    prefs_saveDoc["saveDoc()"]
+    look_applyTheme["applyTheme()"]
+    look_applyLook["applyLook()"]
+    look_mark["mark()"]
+    look_applyModes["applyModes()"]
+    render_caretLineIndex["caretLineIndex()"]
+    render_paragraphRange["paragraphRange()"]
+    render_renderHighlight["renderHighlight()"]
+    render_renderPreview["renderPreview()"]
+    render_schedulePreview["schedulePreview()"]
+    render_renderStats["renderStats()"]
+    render_setDirty["setDirty()"]
+    render_renderAll["renderAll()"]
+    scroll_scrollTypewriter["scrollTypewriter()"]
+    scroll_lignesEditeur["lignesEditeur()"]
+    scroll_ancresApercu["ancresApercu()"]
+    scroll_ligneVisible["ligneVisible()"]
+    scroll_yApercuPourLigne["yApercuPourLigne()"]
+    scroll_ligneDepuisApercu["ligneDepuisApercu()"]
+    scroll_yEditeurPourLigne["yEditeurPourLigne()"]
+    scroll_proportionnel["proportionnel()"]
+    scroll_prendreLaMain["prendreLaMain()"]
+    input_insert["insert()"]
+    input_marqueursAutour["marqueursAutour()"]
+    input_basculerMarque["basculerMarque()"]
+    input_currentLine["currentLine()"]
+    input_dansUnBlocDeCode["dansUnBlocDeCode()"]
+    input_blocCourant["blocCourant()"]
+    input_dansMarque["dansMarque()"]
+    input_marquesCourantes["marquesCourantes()"]
+    input_majContexte["majContexte()"]
+    input_selectedLines["selectedLines()"]
+    input_transformLines["transformLines()"]
+    input_insertSnippet["insertSnippet()"]
+    input_insertBlock["insertBlock()"]
+    input_setHeading["setHeading()"]
+    input_togglePrefix["togglePrefix()"]
+    input_decaler["decaler()"]
+    input_insertTable["insertTable()"]
+    input_lignesDeCode["lignesDeCode()"]
+    input_estProse["estProse()"]
+    input_finDeLigne["finDeLigne()"]
+    input_insertFootnote["insertFootnote()"]
+    recents_avecMagasin["avecMagasin()"]
+    recents_lireRecents["lireRecents()"]
+    recents_ecrireRecents["ecrireRecents()"]
+    recents_memoriserRecent["memoriserRecent()"]
+    recents_oublierRecent["oublierRecent()"]
+    recents_viderRecents["viderRecents()"]
+    recents_quand["quand()"]
+    recents_afficherRecents["afficherRecents()"]
+    recents_ouvrirRecent["ouvrirRecent()"]
+    files_newDoc["newDoc()"]
+    files_openFile["openFile()"]
+    files_loadText["loadText()"]
+    files_download["download()"]
+    files_saveMd["saveMd()"]
+    files_saveAs["saveAs()"]
+    desktop_desktopError["desktopError()"]
+    desktop_desktopInvoke["desktopInvoke()"]
+    desktop_openDesktopFile["openDesktopFile()"]
+    desktop_refreshDesktopFiles["refreshDesktopFiles()"]
+    desktop_saveDesktopFile["saveDesktopFile()"]
+    desktop_initDesktop["initDesktop()"]
+    files_firstHeading["firstHeading()"]
+    files_exportHtml["exportHtml()"]
+    files_exportPdf["exportPdf()"]
+    files_copy["copy()"]
+    files_legacyCopy["legacyCopy()"]
+    ui_toast["toast()"]
+    ui_setVue["setVue()"]
+    ui_vueSuivante["vueSuivante()"]
+    ui_placerCurseurLigne["placerCurseurLigne()"]
+    ui_ligneCliquee["ligneCliquee()"]
+    ui_toggle["toggle()"]
+    ui_setZen["setZen()"]
+    ui_toggleZen["toggleZen()"]
+    ui_surveillerHaut["surveillerHaut()"]
+    ui_ouvrirModale["ouvrirModale()"]
+    ui_fermerModale["fermerModale()"]
+    ui_showAbout["showAbout()"]
+    ui_showShortcuts["showShortcuts()"]
+    tooltips_prettyKeys["prettyKeys()"]
+    tooltips_hideTip["hideTip()"]
+    tooltips_showTip["showTip()"]
+    tooltips_initTooltips["initTooltips()"]
+    pwa_enregistrerHorsLigne["enregistrerHorsLigne()"]
+    pwa_dejaInstalle["dejaInstalle()"]
+    pwa_majBoutonInstall["majBoutonInstall()"]
+    pwa_guideInstallation["guideInstallation()"]
+    pwa_installer["installer()"]
+    pwa_dessinLogo["dessinLogo()"]
+    pwa_poserLien["poserLien()"]
+    pwa_rasteriser["rasteriser()"]
+    pwa_enHexa["enHexa()"]
+    pwa_majCouleurTheme["majCouleurTheme()"]
+    pwa_preparerInstallation["preparerInstallation()"]
+    test_calerReference["calerReference()"]
+    test_ecrire["ecrire()"]
+    test_rectAt["rectAt()"]
+    test_ecartMax["ecartMax()"]
+    test_ecartHauteur["ecartHauteur()"]
+    test_texteIdentique["texteIdentique()"]
+    test_ajoute["ajoute()"]
+    api_export_css["window.EXPORT_CSS"]
+    api_markdown["window.Markdown"]
+    api_highlighter["window.Highlighter"]
+    api_calliope["window.calliope"]
+    test_result["window.__resultatTest"]
+    ui_header["Barre de titre"]
+    ui_toolbar["Barre de formatage"]
+    ui_editor["textarea#editor"]
+    ui_highlight["pre#hl"]
+    ui_preview["article#preview"]
+    ui_status["Barre d’état"]
+    ui_menu["Menu principal"]
+    ui_recents["Menu des documents récents"]
+    ui_modal["Fenêtre modale"]
+    ui_file_input["input#fileInput"]
+    ui_install["Contrôle Installer"]
+    ui_logo["Logo vectoriel"]
+    state_app["state"]
+    state_handle["handle"]
+    state_desktop_path["desktopPath"]
+    data_infos["INFOS"]
+    data_sample["SAMPLE"]
+    api_tauri["window.__TAURI__"]
+    store_prefs["localStorage calliope:prefs"]
+    store_doc["localStorage calliope:doc"]
+    store_name["localStorage calliope:name"]
+    store_recents["localStorage calliope:recents"]
+    store_legacy["Clés apostrophe-vanilla:*"]
+    store_idb["IndexedDB calliope / descripteurs"]
+    store_cache["Cache Storage calliope-v3"]
+    browser_local_storage["Local Storage"]
+    browser_indexeddb["IndexedDB"]
+    browser_fs_access["File System Access API"]
+    browser_download["Blob + téléchargement"]
+    browser_print["window.print()"]
+    browser_clipboard["Clipboard API"]
+    browser_dragdrop["Drag and Drop API"]
+    browser_fullscreen["Fullscreen API"]
+    browser_media["matchMedia"]
+    browser_canvas["Canvas + Image"]
+    browser_manifest["Manifeste via URL blob:"]
+    browser_service_worker["Service Worker API"]
+    browser_cache_api["Cache Storage API"]
+    browser_network["Fetch same-origin"]
+    view_lecture["Vue Lecture"]
+    view_double["Vue Lecture + Édition"]
+    view_edition["Vue Édition"]
+    mode_focus["Mode Focus"]
+    mode_hemingway["Mode Hemingway"]
+    mode_typewriter["Mode Machine à écrire"]
+    mode_zen["Mode Sans distraction"]
+    export_md["Export Markdown"]
+    export_html["Export HTML autonome"]
+    export_pdf["Export PDF"]
+    export_copy_html["Copie HTML"]
+    export_copy_md["Copie Markdown"]
+    url_app["Application en ligne"]
+    url_contact["contact@europasoft.eu"]
+    url_website["europasoft.com"]
+    url_apostrophe["Apostrophe sur Flathub"]
+    url_localhost["Serveur local de test"]
+    url_user_links["Liens du document Markdown"]
+    url_user_images["Images du document Markdown"]
+    ai_lire["lire()"]
+    ai_nom["nom()"]
+    ai_ecrire["ecrire(texte, nom, options)"]
+    ai_inserer["inserer(texte)"]
+    ai_ajouter["ajouter(texte)"]
+    ai_html["html()"]
+    ai_enregistrer["enregistrer()"]
+    ai_aide["aide()"]
+    module_tauri["Wrapper natif Tauri"]
+    tauri_is_markdown["is_markdown()"]
+    tauri_file_descriptor["file_descriptor()"]
+    tauri_queue_file["queue_file()"]
+    tauri_take_pending_files["take_pending_files()"]
+    tauri_open_desktop_file["open_desktop_file()"]
+    tauri_save_desktop_file["save_desktop_file()"]
+    tauri_save_desktop_file_as["save_desktop_file_as()"]
+    tauri_handle_run_event["handle_run_event()"]
+    data_markdown_association["Association .md / .markdown"]
+    file_calliope -.->|"contains"| module_css
+    file_calliope -.->|"contains"| module_guide
+    file_calliope -.->|"contains"| module_icons
+    file_calliope -.->|"contains"| module_header
+    file_calliope -.->|"contains"| module_toolbar
+    file_calliope -.->|"contains"| module_main
+    file_calliope -.->|"contains"| module_status
+    file_calliope -.->|"contains"| module_export_css
+    file_calliope -.->|"contains"| module_markdown
+    file_calliope -.->|"contains"| module_highlighter
+    file_calliope -.->|"contains"| module_app
+    module_app -.->|"contains"| module_prefs
+    module_app -.->|"contains"| module_look
+    module_app -.->|"contains"| module_render
+    module_app -.->|"contains"| module_scroll
+    module_app -.->|"contains"| module_input
+    module_app -.->|"contains"| module_recents
+    module_app -.->|"contains"| module_files
+    module_files -.->|"contains"| module_desktop_bridge
+    module_app -.->|"contains"| module_ui
+    module_app -.->|"contains"| module_tooltips
+    module_app -.->|"contains"| module_sample
+    module_app -.->|"contains"| module_pwa
+    module_app -.->|"contains"| module_ai
+    module_app -.->|"contains"| module_startup
+    file_calliope -.->|"contains"| module_test
+    file_sw -.->|"contains"| module_sw
+    module_markdown -.->|"contains"| markdown_escapeHtml
+    module_markdown -.->|"contains"| markdown_safeUrl
+    module_markdown -.->|"contains"| markdown_slugify
+    module_markdown -.->|"contains"| markdown_inline
+    module_markdown -.->|"contains"| markdown_indentOf
+    module_markdown -.->|"contains"| markdown_isBlockStart
+    module_markdown -.->|"contains"| markdown_marquerLigne
+    module_markdown -.->|"contains"| markdown_parse
+    module_markdown -.->|"contains"| markdown_push
+    module_markdown -.->|"contains"| markdown_parseList
+    module_markdown -.->|"contains"| markdown_render
+    module_highlighter -.->|"contains"| highlighter_esc
+    module_highlighter -.->|"contains"| highlighter_p
+    module_highlighter -.->|"contains"| highlighter_inlineHl
+    module_highlighter -.->|"contains"| highlighter_line
+    module_highlighter -.->|"contains"| highlighter_render
+    module_prefs -.->|"contains"| prefs_loadPrefs
+    module_prefs -.->|"contains"| prefs_savePrefs
+    module_prefs -.->|"contains"| prefs_saveDoc
+    module_look -.->|"contains"| look_applyTheme
+    module_look -.->|"contains"| look_applyLook
+    module_look -.->|"contains"| look_mark
+    module_look -.->|"contains"| look_applyModes
+    module_render -.->|"contains"| render_caretLineIndex
+    module_render -.->|"contains"| render_paragraphRange
+    module_render -.->|"contains"| render_renderHighlight
+    module_render -.->|"contains"| render_renderPreview
+    module_render -.->|"contains"| render_schedulePreview
+    module_render -.->|"contains"| render_renderStats
+    module_render -.->|"contains"| render_setDirty
+    module_render -.->|"contains"| render_renderAll
+    module_scroll -.->|"contains"| scroll_scrollTypewriter
+    module_scroll -.->|"contains"| scroll_lignesEditeur
+    module_scroll -.->|"contains"| scroll_ancresApercu
+    module_scroll -.->|"contains"| scroll_ligneVisible
+    module_scroll -.->|"contains"| scroll_yApercuPourLigne
+    module_scroll -.->|"contains"| scroll_ligneDepuisApercu
+    module_scroll -.->|"contains"| scroll_yEditeurPourLigne
+    module_scroll -.->|"contains"| scroll_proportionnel
+    module_scroll -.->|"contains"| scroll_prendreLaMain
+    module_input -.->|"contains"| input_insert
+    module_input -.->|"contains"| input_marqueursAutour
+    module_input -.->|"contains"| input_basculerMarque
+    module_input -.->|"contains"| input_currentLine
+    module_input -.->|"contains"| input_dansUnBlocDeCode
+    module_input -.->|"contains"| input_blocCourant
+    module_input -.->|"contains"| input_dansMarque
+    module_input -.->|"contains"| input_marquesCourantes
+    module_input -.->|"contains"| input_majContexte
+    module_input -.->|"contains"| input_selectedLines
+    module_input -.->|"contains"| input_transformLines
+    module_input -.->|"contains"| input_insertSnippet
+    module_input -.->|"contains"| input_insertBlock
+    module_input -.->|"contains"| input_setHeading
+    module_input -.->|"contains"| input_togglePrefix
+    module_input -.->|"contains"| input_decaler
+    module_input -.->|"contains"| input_insertTable
+    module_input -.->|"contains"| input_lignesDeCode
+    module_input -.->|"contains"| input_estProse
+    module_input -.->|"contains"| input_finDeLigne
+    module_input -.->|"contains"| input_insertFootnote
+    module_recents -.->|"contains"| recents_avecMagasin
+    module_recents -.->|"contains"| recents_lireRecents
+    module_recents -.->|"contains"| recents_ecrireRecents
+    module_recents -.->|"contains"| recents_memoriserRecent
+    module_recents -.->|"contains"| recents_oublierRecent
+    module_recents -.->|"contains"| recents_viderRecents
+    module_recents -.->|"contains"| recents_quand
+    module_recents -.->|"contains"| recents_afficherRecents
+    module_recents -.->|"contains"| recents_ouvrirRecent
+    module_files -.->|"contains"| files_newDoc
+    module_files -.->|"contains"| files_openFile
+    module_files -.->|"contains"| files_loadText
+    module_files -.->|"contains"| files_download
+    module_files -.->|"contains"| files_saveMd
+    module_files -.->|"contains"| files_saveAs
+    module_desktop_bridge -.->|"contains"| desktop_desktopError
+    module_desktop_bridge -.->|"contains"| desktop_desktopInvoke
+    module_desktop_bridge -.->|"contains"| desktop_openDesktopFile
+    module_desktop_bridge -.->|"contains"| desktop_refreshDesktopFiles
+    module_desktop_bridge -.->|"contains"| desktop_saveDesktopFile
+    module_desktop_bridge -.->|"contains"| desktop_initDesktop
+    module_files -.->|"contains"| files_firstHeading
+    module_files -.->|"contains"| files_exportHtml
+    module_files -.->|"contains"| files_exportPdf
+    module_files -.->|"contains"| files_copy
+    module_files -.->|"contains"| files_legacyCopy
+    module_ui -.->|"contains"| ui_toast
+    module_ui -.->|"contains"| ui_setVue
+    module_ui -.->|"contains"| ui_vueSuivante
+    module_ui -.->|"contains"| ui_placerCurseurLigne
+    module_ui -.->|"contains"| ui_ligneCliquee
+    module_ui -.->|"contains"| ui_toggle
+    module_ui -.->|"contains"| ui_setZen
+    module_ui -.->|"contains"| ui_toggleZen
+    module_ui -.->|"contains"| ui_surveillerHaut
+    module_ui -.->|"contains"| ui_ouvrirModale
+    module_ui -.->|"contains"| ui_fermerModale
+    module_ui -.->|"contains"| ui_showAbout
+    module_ui -.->|"contains"| ui_showShortcuts
+    module_tooltips -.->|"contains"| tooltips_prettyKeys
+    module_tooltips -.->|"contains"| tooltips_hideTip
+    module_tooltips -.->|"contains"| tooltips_showTip
+    module_tooltips -.->|"contains"| tooltips_initTooltips
+    module_pwa -.->|"contains"| pwa_enregistrerHorsLigne
+    module_pwa -.->|"contains"| pwa_dejaInstalle
+    module_pwa -.->|"contains"| pwa_majBoutonInstall
+    module_pwa -.->|"contains"| pwa_guideInstallation
+    module_pwa -.->|"contains"| pwa_installer
+    module_pwa -.->|"contains"| pwa_dessinLogo
+    module_pwa -.->|"contains"| pwa_poserLien
+    module_pwa -.->|"contains"| pwa_rasteriser
+    module_pwa -.->|"contains"| pwa_enHexa
+    module_pwa -.->|"contains"| pwa_majCouleurTheme
+    module_pwa -.->|"contains"| pwa_preparerInstallation
+    module_test -.->|"contains"| test_calerReference
+    module_test -.->|"contains"| test_ecrire
+    module_test -.->|"contains"| test_rectAt
+    module_test -.->|"contains"| test_ecartMax
+    module_test -.->|"contains"| test_ecartHauteur
+    module_test -.->|"contains"| test_texteIdentique
+    module_test -.->|"contains"| test_ajoute
+    module_export_css -->|"produces"| api_export_css
+    module_markdown -->|"produces"| api_markdown
+    module_highlighter -->|"produces"| api_highlighter
+    module_ai -->|"produces"| api_calliope
+    module_test -->|"produces"| test_result
+    module_header -.->|"contains"| ui_header
+    module_toolbar -.->|"contains"| ui_toolbar
+    module_main -.->|"contains"| ui_editor
+    module_main -.->|"contains"| ui_highlight
+    module_main -.->|"contains"| ui_preview
+    module_status -.->|"contains"| ui_status
+    module_header -.->|"contains"| ui_menu
+    module_recents -.->|"contains"| ui_recents
+    module_ui -.->|"contains"| ui_modal
+    module_files -.->|"contains"| ui_file_input
+    module_pwa -.->|"contains"| ui_install
+    module_pwa -.->|"contains"| ui_logo
+    module_look -->|"reads"| state_app
+    module_look -->|"writes"| state_app
+    module_render -->|"reads"| state_app
+    module_input -->|"reads"| state_app
+    module_input -->|"writes"| state_app
+    module_ui -->|"reads"| state_app
+    module_ui -->|"writes"| state_app
+    module_files -->|"reads"| state_handle
+    module_files -->|"writes"| state_handle
+    module_recents -->|"writes"| state_handle
+    module_ai -->|"writes"| state_handle
+    file_appinfo -->|"source recopiée"| data_infos
+    data_infos -->|"alimente"| module_ui
+    data_infos -->|"alimente"| module_pwa
+    module_sample -->|"produces"| data_sample
+    module_startup -->|"si le document est vide"| data_sample
+    module_prefs -->|"uses"| browser_local_storage
+    module_prefs -->|"reads"| store_prefs
+    module_prefs -->|"writes"| store_prefs
+    module_prefs -->|"reads"| store_doc
+    module_prefs -->|"writes"| store_doc
+    module_prefs -->|"reads"| store_name
+    module_prefs -->|"writes"| store_name
+    module_prefs -->|"reads"| store_legacy
+    module_prefs -->|"migrates"| store_legacy
+    store_legacy -->|"migrates"| store_doc
+    store_legacy -->|"migrates"| store_name
+    module_prefs -->|"calls"| prefs_saveDoc
+    prefs_saveDoc -->|"writes"| store_doc
+    prefs_saveDoc -->|"writes"| store_name
+    browser_local_storage -->|"stores"| store_prefs
+    browser_local_storage -->|"stores"| store_doc
+    browser_local_storage -->|"stores"| store_name
+    browser_local_storage -->|"stores"| store_recents
+    module_recents -->|"uses"| browser_local_storage
+    module_recents -->|"uses"| browser_indexeddb
+    module_recents -->|"reads"| store_recents
+    module_recents -->|"writes"| store_recents
+    module_recents -->|"reads"| store_idb
+    module_recents -->|"writes"| store_idb
+    browser_indexeddb -->|"stores"| store_idb
+    module_sw -->|"uses"| browser_cache_api
+    module_sw -->|"GET same-origin"| browser_network
+    module_sw -->|"writes"| store_cache
+    browser_cache_api -->|"stores"| store_cache
+    module_sw -->|"caches"| file_index
+    module_sw -->|"caches"| file_calliope
+    store_cache -->|"contient"| file_index
+    store_cache -->|"contient"| file_calliope
+    browser_network -->|"mise à jour"| store_cache
+    ui_setVue -->|"manages"| view_lecture
+    ui_setVue -->|"manages"| view_double
+    ui_setVue -->|"manages"| view_edition
+    render_renderHighlight -->|"implémente"| mode_focus
+    module_input -->|"implémente"| mode_hemingway
+    scroll_scrollTypewriter -->|"implémente"| mode_typewriter
+    ui_setZen -->|"implémente"| mode_zen
+    ui_setZen -->|"uses"| browser_fullscreen
+    look_applyTheme -->|"uses"| browser_media
+    files_saveMd -->|"produces"| export_md
+    files_exportHtml -->|"produces"| export_html
+    files_exportPdf -->|"produces"| export_pdf
+    module_ui -->|"produces"| export_copy_html
+    module_ui -->|"produces"| export_copy_md
+    files_saveMd -->|"uses"| browser_fs_access
+    files_saveMd -->|"uses"| browser_download
+    files_openFile -->|"uses"| browser_fs_access
+    module_files -->|"uses"| browser_dragdrop
+    files_download -->|"implémente"| browser_download
+    files_exportHtml -->|"uses"| api_export_css
+    files_exportHtml -->|"uses"| api_markdown
+    files_exportHtml -->|"uses"| browser_download
+    files_exportPdf -->|"uses"| browser_print
+    files_copy -->|"uses"| browser_clipboard
+    files_legacyCopy -->|"fallback"| browser_clipboard
+    export_copy_html -->|"uses"| browser_clipboard
+    export_copy_md -->|"uses"| browser_clipboard
+    ui_editor -->|"input, click, keyup, select, keydown"| module_input
+    ui_toolbar -->|"click"| module_input
+    ui_header -->|"click et raccourcis"| module_ui
+    ui_menu -->|"click"| module_ui
+    ui_recents -->|"click"| module_recents
+    ui_preview -->|"click et double-clic"| module_ui
+    ui_file_input -->|"change"| module_files
+    ui_install -->|"click"| module_pwa
+    module_render -->|"reads"| ui_editor
+    render_renderHighlight -->|"writes"| ui_highlight
+    render_renderHighlight -->|"reads"| ui_editor
+    render_renderPreview -->|"writes"| ui_preview
+    render_renderStats -->|"writes"| ui_status
+    module_scroll -->|"reads"| ui_editor
+    module_scroll -->|"synchronize"| ui_highlight
+    module_scroll -->|"synchronize"| ui_preview
+    module_tooltips -->|"enhances"| ui_header
+    module_tooltips -->|"enhances"| ui_toolbar
+    module_ui -->|"writes"| ui_modal
+    pwa_preparerInstallation -->|"produces"| ui_logo
+    markdown_render -->|"calls"| markdown_parse
+    markdown_parse -->|"calls"| markdown_inline
+    markdown_parse -->|"calls"| markdown_parseList
+    markdown_parse -->|"calls"| markdown_marquerLigne
+    markdown_parse -->|"calls"| markdown_slugify
+    markdown_parse -->|"calls"| markdown_escapeHtml
+    markdown_parse -->|"calls"| markdown_indentOf
+    markdown_parse -->|"calls"| markdown_isBlockStart
+    markdown_parseList -->|"calls"| markdown_parse
+    markdown_parseList -->|"calls"| markdown_indentOf
+    markdown_inline -->|"calls"| markdown_escapeHtml
+    markdown_inline -->|"calls"| markdown_safeUrl
+    markdown_inline -->|"calls"| markdown_slugify
+    highlighter_render -->|"calls"| highlighter_line
+    highlighter_line -->|"calls"| highlighter_inlineHl
+    highlighter_line -->|"calls"| highlighter_esc
+    highlighter_line -->|"calls"| highlighter_p
+    highlighter_inlineHl -->|"calls"| highlighter_p
+    render_renderAll -->|"calls"| render_renderHighlight
+    render_renderAll -->|"calls"| render_schedulePreview
+    render_renderAll -->|"calls"| render_renderStats
+    render_renderAll -->|"calls"| scroll_scrollTypewriter
+    render_renderHighlight -->|"calls"| render_caretLineIndex
+    render_renderHighlight -->|"calls"| render_paragraphRange
+    render_schedulePreview -->|"après 120 ms"| render_renderPreview
+    render_renderStats -->|"calls"| input_majContexte
+    scroll_scrollTypewriter -->|"calls"| scroll_lignesEditeur
+    scroll_scrollTypewriter -->|"calls"| render_caretLineIndex
+    scroll_ligneVisible -->|"calls"| scroll_lignesEditeur
+    scroll_yApercuPourLigne -->|"calls"| scroll_ancresApercu
+    scroll_yApercuPourLigne -->|"calls"| scroll_lignesEditeur
+    scroll_ligneDepuisApercu -->|"calls"| scroll_ancresApercu
+    scroll_ligneDepuisApercu -->|"calls"| scroll_lignesEditeur
+    scroll_yEditeurPourLigne -->|"calls"| scroll_lignesEditeur
+    scroll_prendreLaMain -->|"calls"| scroll_yApercuPourLigne
+    scroll_prendreLaMain -->|"calls"| scroll_ligneVisible
+    scroll_prendreLaMain -->|"calls"| scroll_proportionnel
+    scroll_prendreLaMain -->|"calls"| scroll_ligneDepuisApercu
+    scroll_prendreLaMain -->|"calls"| scroll_yEditeurPourLigne
+    input_insert -->|"calls"| render_renderAll
+    input_insert -->|"calls"| prefs_saveDoc
+    input_insert -->|"calls"| render_setDirty
+    input_basculerMarque -->|"calls"| input_marqueursAutour
+    input_basculerMarque -->|"calls"| input_insert
+    input_majContexte -->|"calls"| render_caretLineIndex
+    input_majContexte -->|"calls"| input_blocCourant
+    input_majContexte -->|"calls"| input_marquesCourantes
+    input_transformLines -->|"calls"| input_selectedLines
+    input_transformLines -->|"calls"| input_insert
+    input_insertSnippet -->|"calls"| input_insert
+    input_insertBlock -->|"calls"| input_currentLine
+    input_insertBlock -->|"calls"| input_insert
+    input_setHeading -->|"calls"| input_currentLine
+    input_setHeading -->|"calls"| input_transformLines
+    input_togglePrefix -->|"calls"| input_selectedLines
+    input_togglePrefix -->|"calls"| input_transformLines
+    input_decaler -->|"calls"| input_transformLines
+    input_insertFootnote -->|"calls"| input_lignesDeCode
+    input_insertFootnote -->|"calls"| input_estProse
+    input_insertFootnote -->|"calls"| input_insert
+    recents_ecrireRecents -->|"calls"| recents_afficherRecents
+    recents_memoriserRecent -->|"calls"| recents_lireRecents
+    recents_memoriserRecent -->|"calls"| recents_avecMagasin
+    recents_memoriserRecent -->|"calls"| recents_ecrireRecents
+    recents_oublierRecent -->|"calls"| recents_ecrireRecents
+    recents_oublierRecent -->|"calls"| recents_lireRecents
+    recents_oublierRecent -->|"calls"| recents_avecMagasin
+    recents_viderRecents -->|"calls"| recents_ecrireRecents
+    recents_viderRecents -->|"calls"| recents_avecMagasin
+    recents_afficherRecents -->|"calls"| recents_lireRecents
+    recents_afficherRecents -->|"calls"| recents_quand
+    recents_ouvrirRecent -->|"calls"| files_openFile
+    recents_ouvrirRecent -->|"calls"| recents_avecMagasin
+    recents_ouvrirRecent -->|"calls"| files_loadText
+    recents_ouvrirRecent -->|"calls"| recents_memoriserRecent
+    recents_ouvrirRecent -->|"calls"| recents_oublierRecent
+    files_newDoc -->|"calls"| render_setDirty
+    files_newDoc -->|"calls"| render_renderAll
+    files_newDoc -->|"calls"| prefs_saveDoc
+    files_newDoc -->|"calls"| ui_setVue
+    files_openFile -->|"calls"| files_loadText
+    files_openFile -->|"calls"| recents_memoriserRecent
+    files_loadText -->|"calls"| render_setDirty
+    files_loadText -->|"calls"| render_renderAll
+    files_loadText -->|"calls"| prefs_saveDoc
+    files_loadText -->|"calls"| ui_setVue
+    files_saveMd -->|"calls"| files_download
+    files_saveMd -->|"calls"| render_setDirty
+    files_saveMd -->|"calls"| recents_memoriserRecent
+    files_saveAs -->|"calls"| files_saveMd
+    files_exportHtml -->|"calls"| files_firstHeading
+    files_exportHtml -->|"calls"| files_download
+    files_exportPdf -->|"calls"| ui_setVue
+    files_copy -->|"repli"| files_legacyCopy
+    ui_vueSuivante -->|"calls"| ui_setVue
+    ui_setVue -->|"calls"| look_applyModes
+    ui_setVue -->|"calls"| render_renderPreview
+    ui_setVue -->|"calls"| render_renderHighlight
+    ui_setVue -->|"calls"| scroll_prendreLaMain
+    ui_setVue -->|"calls"| scroll_ligneDepuisApercu
+    ui_setVue -->|"calls"| scroll_yEditeurPourLigne
+    ui_setVue -->|"calls"| scroll_ligneVisible
+    ui_setVue -->|"calls"| scroll_yApercuPourLigne
+    ui_placerCurseurLigne -->|"calls"| scroll_prendreLaMain
+    ui_placerCurseurLigne -->|"calls"| scroll_yEditeurPourLigne
+    ui_placerCurseurLigne -->|"calls"| render_renderHighlight
+    ui_toggle -->|"calls"| look_applyModes
+    ui_toggle -->|"calls"| prefs_savePrefs
+    ui_toggle -->|"calls"| render_renderHighlight
+    ui_toggle -->|"calls"| scroll_scrollTypewriter
+    ui_toggleZen -->|"calls"| ui_setZen
+    ui_showAbout -->|"calls"| ui_ouvrirModale
+    ui_showShortcuts -->|"calls"| tooltips_prettyKeys
+    ui_showShortcuts -->|"calls"| ui_ouvrirModale
+    pwa_majBoutonInstall -->|"calls"| pwa_dejaInstalle
+    pwa_guideInstallation -->|"calls"| ui_ouvrirModale
+    pwa_installer -->|"si aucune invitation"| pwa_guideInstallation
+    pwa_installer -->|"calls"| pwa_majBoutonInstall
+    pwa_majCouleurTheme -->|"calls"| pwa_enHexa
+    pwa_preparerInstallation -->|"calls"| pwa_dessinLogo
+    pwa_preparerInstallation -->|"calls"| pwa_poserLien
+    pwa_preparerInstallation -->|"calls"| pwa_rasteriser
+    pwa_preparerInstallation -->|"calls"| pwa_enHexa
+    test_ecartMax -->|"calls"| test_ecrire
+    test_ecartMax -->|"calls"| test_rectAt
+    test_ecartHauteur -->|"calls"| test_ecrire
+    render_renderHighlight -->|"calls"| api_highlighter
+    render_renderPreview -->|"calls"| api_markdown
+    ui_showShortcuts -->|"calls"| markdown_escapeHtml
+    test_texteIdentique -->|"calls"| api_highlighter
+    module_startup -->|"calls"| prefs_loadPrefs
+    module_startup -->|"calls"| look_applyTheme
+    module_startup -->|"calls"| look_applyLook
+    module_startup -->|"calls"| look_applyModes
+    module_startup -->|"calls"| tooltips_initTooltips
+    module_startup -->|"calls"| pwa_preparerInstallation
+    module_startup -->|"calls"| pwa_enregistrerHorsLigne
+    module_startup -->|"calls"| pwa_majBoutonInstall
+    module_startup -->|"calls"| recents_afficherRecents
+    module_startup -->|"calls"| render_renderAll
+    module_startup -->|"calls"| ui_setVue
+    pwa_enregistrerHorsLigne -->|"uses"| browser_service_worker
+    pwa_enregistrerHorsLigne -->|"registers"| file_sw
+    pwa_preparerInstallation -->|"uses"| browser_canvas
+    pwa_preparerInstallation -->|"produces"| browser_manifest
+    pwa_installer -->|"writes"| ui_install
+    module_pwa -->|"manages"| ui_install
+    file_readme -->|"links"| url_app
+    data_infos -.->|"contains"| url_app
+    pwa_guideInstallation -->|"links"| url_app
+    ui_showAbout -->|"links"| url_contact
+    file_appinfo -->|"documents"| url_website
+    file_readme -->|"documents"| url_apostrophe
+    file_dev -->|"documents"| url_localhost
+    api_markdown -->|"produces"| url_user_links
+    api_markdown -->|"produces"| url_user_images
+    markdown_safeUrl -->|"filters"| url_user_links
+    markdown_safeUrl -->|"filters"| url_user_images
+    file_index -->|"redirects"| file_calliope
+    module_guide -->|"copies"| file_llms
+    file_llms -->|"documents"| api_calliope
+    file_readme -->|"documents"| file_calliope
+    file_dev -->|"documents"| file_calliope
+    file_memory -->|"documents"| file_calliope
+    file_license -->|"licenses"| file_calliope
+    module_test -->|"tests"| ui_editor
+    module_test -->|"tests"| ui_highlight
+    module_test -->|"saves"| store_doc
+    module_test -->|"restores"| store_doc
+    api_calliope -.->|"contains"| ai_lire
+    ai_lire -->|"reads"| ui_editor
+    api_calliope -.->|"contains"| ai_nom
+    ai_nom -->|"reads"| state_app
+    api_calliope -.->|"contains"| ai_ecrire
+    ai_ecrire -->|"calls"| files_loadText
+    api_calliope -.->|"contains"| ai_inserer
+    ai_inserer -->|"calls"| input_insert
+    api_calliope -.->|"contains"| ai_ajouter
+    ai_ajouter -->|"calls"| input_insert
+    api_calliope -.->|"contains"| ai_html
+    ai_html -->|"calls"| api_markdown
+    api_calliope -.->|"contains"| ai_enregistrer
+    ai_enregistrer -->|"calls"| files_saveMd
+    api_calliope -.->|"contains"| ai_aide
+    ai_aide -->|"reads"| module_guide
+    ai_ecrire -->|"state.dirty"| state_app
+    ai_ecrire -->|"handle = null"| state_handle
+    file_tauri_main -.->|"contains"| module_tauri
+    file_tauri_config -->|"configure"| module_tauri
+    file_tauri_config -->|"embarque"| file_calliope
+    file_package -->|"compile"| module_tauri
+    file_cargo -->|"définit les dépendances"| module_tauri
+    file_desktop_workflow -->|"compile"| module_tauri
+    file_desktop_workflow -->|"utilise"| file_tauri_config
+    file_desktop_test -->|"tests"| module_desktop_bridge
+    file_desktop_test -->|"teste"| file_calliope
+    file_package -->|"exécute"| file_desktop_test
+    module_tauri -.->|"contains"| tauri_is_markdown
+    module_tauri -.->|"contains"| tauri_file_descriptor
+    module_tauri -.->|"contains"| tauri_queue_file
+    module_tauri -.->|"contains"| tauri_take_pending_files
+    module_tauri -.->|"contains"| tauri_open_desktop_file
+    module_tauri -.->|"contains"| tauri_save_desktop_file
+    module_tauri -.->|"contains"| tauri_save_desktop_file_as
+    module_tauri -.->|"contains"| tauri_handle_run_event
+    file_tauri_config -->|"declares"| data_markdown_association
+    data_markdown_association -->|"mêmes extensions"| tauri_is_markdown
+    module_desktop_bridge -->|"utilise"| api_tauri
+    module_tauri -->|"expose"| api_tauri
+    desktop_desktopInvoke -->|"utilise"| api_tauri
+    api_tauri -->|"invoque"| tauri_take_pending_files
+    api_tauri -->|"invoque"| tauri_open_desktop_file
+    api_tauri -->|"invoque"| tauri_save_desktop_file
+    api_tauri -->|"invoque"| tauri_save_desktop_file_as
+    desktop_openDesktopFile -->|"calls"| files_loadText
+    desktop_openDesktopFile -->|"writes"| state_desktop_path
+    desktop_refreshDesktopFiles -->|"calls"| desktop_openDesktopFile
+    desktop_refreshDesktopFiles -->|"invoque"| tauri_take_pending_files
+    desktop_saveDesktopFile -->|"invoque"| tauri_save_desktop_file
+    desktop_saveDesktopFile -->|"invoque"| tauri_save_desktop_file_as
+    desktop_saveDesktopFile -->|"reads"| state_desktop_path
+    desktop_saveDesktopFile -->|"writes"| state_desktop_path
+    desktop_initDesktop -->|"calls"| desktop_refreshDesktopFiles
+    files_openFile -->|"calls"| desktop_desktopInvoke
+    files_saveMd -->|"calls"| desktop_saveDesktopFile
+    files_loadText -->|"réinitialise"| state_desktop_path
+    module_startup -->|"calls"| desktop_initDesktop
+    tauri_queue_file -->|"calliope://files-pending"| desktop_refreshDesktopFiles
+    tauri_handle_run_event -->|"macOS RunEvent::Opened"| tauri_queue_file
+    tauri_open_desktop_file -->|"calls"| tauri_queue_file
+    classDef file stroke-width:1px;
+    classDef module stroke-width:1px;
+    classDef function stroke-width:1px;
+    classDef ui stroke-width:1px;
+    classDef state stroke-width:1px;
+    classDef storage stroke-width:1px;
+    classDef browser stroke-width:1px;
+    classDef api stroke-width:1px;
+    classDef method stroke-width:1px;
+    classDef view stroke-width:1px;
+    classDef mode stroke-width:1px;
+    classDef export stroke-width:1px;
+    classDef external stroke-width:1px;
+    classDef test stroke-width:1px;
+    classDef data stroke-width:1px;
+    class file_calliope file;
+    class file_index file;
+    class file_sw file;
+    class file_readme file;
+    class file_dev file;
+    class file_appinfo file;
+    class file_llms file;
+    class file_license file;
+    class file_gitignore file;
+    class file_memory file;
+    class file_package file;
+    class file_cargo file;
+    class file_tauri_main file;
+    class file_tauri_config file;
+    class file_desktop_workflow file;
+    class file_desktop_test file;
+    class module_css module;
+    class module_guide module;
+    class module_icons module;
+    class module_header module;
+    class module_toolbar module;
+    class module_main module;
+    class module_status module;
+    class module_export_css module;
+    class module_markdown module;
+    class module_highlighter module;
+    class module_app module;
+    class module_prefs module;
+    class module_look module;
+    class module_render module;
+    class module_scroll module;
+    class module_input module;
+    class module_recents module;
+    class module_files module;
+    class module_desktop_bridge module;
+    class module_ui module;
+    class module_tooltips module;
+    class module_sample module;
+    class module_pwa module;
+    class module_ai module;
+    class module_startup module;
+    class module_test module;
+    class module_sw module;
+    class markdown_escapeHtml function;
+    class markdown_safeUrl function;
+    class markdown_slugify function;
+    class markdown_inline function;
+    class markdown_indentOf function;
+    class markdown_isBlockStart function;
+    class markdown_marquerLigne function;
+    class markdown_parse function;
+    class markdown_push function;
+    class markdown_parseList function;
+    class markdown_render function;
+    class highlighter_esc function;
+    class highlighter_p function;
+    class highlighter_inlineHl function;
+    class highlighter_line function;
+    class highlighter_render function;
+    class prefs_loadPrefs function;
+    class prefs_savePrefs function;
+    class prefs_saveDoc function;
+    class look_applyTheme function;
+    class look_applyLook function;
+    class look_mark function;
+    class look_applyModes function;
+    class render_caretLineIndex function;
+    class render_paragraphRange function;
+    class render_renderHighlight function;
+    class render_renderPreview function;
+    class render_schedulePreview function;
+    class render_renderStats function;
+    class render_setDirty function;
+    class render_renderAll function;
+    class scroll_scrollTypewriter function;
+    class scroll_lignesEditeur function;
+    class scroll_ancresApercu function;
+    class scroll_ligneVisible function;
+    class scroll_yApercuPourLigne function;
+    class scroll_ligneDepuisApercu function;
+    class scroll_yEditeurPourLigne function;
+    class scroll_proportionnel function;
+    class scroll_prendreLaMain function;
+    class input_insert function;
+    class input_marqueursAutour function;
+    class input_basculerMarque function;
+    class input_currentLine function;
+    class input_dansUnBlocDeCode function;
+    class input_blocCourant function;
+    class input_dansMarque function;
+    class input_marquesCourantes function;
+    class input_majContexte function;
+    class input_selectedLines function;
+    class input_transformLines function;
+    class input_insertSnippet function;
+    class input_insertBlock function;
+    class input_setHeading function;
+    class input_togglePrefix function;
+    class input_decaler function;
+    class input_insertTable function;
+    class input_lignesDeCode function;
+    class input_estProse function;
+    class input_finDeLigne function;
+    class input_insertFootnote function;
+    class recents_avecMagasin function;
+    class recents_lireRecents function;
+    class recents_ecrireRecents function;
+    class recents_memoriserRecent function;
+    class recents_oublierRecent function;
+    class recents_viderRecents function;
+    class recents_quand function;
+    class recents_afficherRecents function;
+    class recents_ouvrirRecent function;
+    class files_newDoc function;
+    class files_openFile function;
+    class files_loadText function;
+    class files_download function;
+    class files_saveMd function;
+    class files_saveAs function;
+    class desktop_desktopError function;
+    class desktop_desktopInvoke function;
+    class desktop_openDesktopFile function;
+    class desktop_refreshDesktopFiles function;
+    class desktop_saveDesktopFile function;
+    class desktop_initDesktop function;
+    class files_firstHeading function;
+    class files_exportHtml function;
+    class files_exportPdf function;
+    class files_copy function;
+    class files_legacyCopy function;
+    class ui_toast function;
+    class ui_setVue function;
+    class ui_vueSuivante function;
+    class ui_placerCurseurLigne function;
+    class ui_ligneCliquee function;
+    class ui_toggle function;
+    class ui_setZen function;
+    class ui_toggleZen function;
+    class ui_surveillerHaut function;
+    class ui_ouvrirModale function;
+    class ui_fermerModale function;
+    class ui_showAbout function;
+    class ui_showShortcuts function;
+    class tooltips_prettyKeys function;
+    class tooltips_hideTip function;
+    class tooltips_showTip function;
+    class tooltips_initTooltips function;
+    class pwa_enregistrerHorsLigne function;
+    class pwa_dejaInstalle function;
+    class pwa_majBoutonInstall function;
+    class pwa_guideInstallation function;
+    class pwa_installer function;
+    class pwa_dessinLogo function;
+    class pwa_poserLien function;
+    class pwa_rasteriser function;
+    class pwa_enHexa function;
+    class pwa_majCouleurTheme function;
+    class pwa_preparerInstallation function;
+    class test_calerReference function;
+    class test_ecrire function;
+    class test_rectAt function;
+    class test_ecartMax function;
+    class test_ecartHauteur function;
+    class test_texteIdentique function;
+    class test_ajoute function;
+    class api_export_css api;
+    class api_markdown api;
+    class api_highlighter api;
+    class api_calliope api;
+    class test_result test;
+    class ui_header ui;
+    class ui_toolbar ui;
+    class ui_editor ui;
+    class ui_highlight ui;
+    class ui_preview ui;
+    class ui_status ui;
+    class ui_menu ui;
+    class ui_recents ui;
+    class ui_modal ui;
+    class ui_file_input ui;
+    class ui_install ui;
+    class ui_logo ui;
+    class state_app state;
+    class state_handle state;
+    class state_desktop_path state;
+    class data_infos data;
+    class data_sample data;
+    class api_tauri api;
+    class store_prefs storage;
+    class store_doc storage;
+    class store_name storage;
+    class store_recents storage;
+    class store_legacy storage;
+    class store_idb storage;
+    class store_cache storage;
+    class browser_local_storage browser;
+    class browser_indexeddb browser;
+    class browser_fs_access browser;
+    class browser_download browser;
+    class browser_print browser;
+    class browser_clipboard browser;
+    class browser_dragdrop browser;
+    class browser_fullscreen browser;
+    class browser_media browser;
+    class browser_canvas browser;
+    class browser_manifest browser;
+    class browser_service_worker browser;
+    class browser_cache_api browser;
+    class browser_network browser;
+    class view_lecture view;
+    class view_double view;
+    class view_edition view;
+    class mode_focus mode;
+    class mode_hemingway mode;
+    class mode_typewriter mode;
+    class mode_zen mode;
+    class export_md export;
+    class export_html export;
+    class export_pdf export;
+    class export_copy_html export;
+    class export_copy_md export;
+    class url_app external;
+    class url_contact external;
+    class url_website external;
+    class url_apostrophe external;
+    class url_localhost external;
+    class url_user_links external;
+    class url_user_images external;
+    class ai_lire method;
+    class ai_nom method;
+    class ai_ecrire method;
+    class ai_inserer method;
+    class ai_ajouter method;
+    class ai_html method;
+    class ai_enregistrer method;
+    class ai_aide method;
+    class module_tauri module;
+    class tauri_is_markdown function;
+    class tauri_file_descriptor function;
+    class tauri_queue_file function;
+    class tauri_take_pending_files function;
+    class tauri_open_desktop_file function;
+    class tauri_save_desktop_file function;
+    class tauri_save_desktop_file_as function;
+    class tauri_handle_run_event function;
+    class data_markdown_association data;
