@@ -62,10 +62,10 @@ Le générateur relit `Calliope.html`, `sw.js`, `src-tauri/src/main.rs` et `src-
 ## Instantané
 
 - Version applicative : **1.2.1**
-- Commit source : **`3f65186`**
-- Cache PWA : **`calliope-v3`**
-- SHA-256 de `Calliope.html` : **`aa635c9ca827876e4507a1cc377c4a4ea98787e14db20026e44ed52f32f38b9b`**
-- SHA-256 de `sw.js` : **`363f7831f59e0a476bbbe6d8d482f9dcedcf62584f3291a4f0f76cdded21da77`**
+- Commit source : **`221f74d`**
+- Cache PWA : **`calliope-v4`**
+- SHA-256 de `Calliope.html` : **`e366e78a9e387364843675b2e82afce390fd1ce2a6d6ca63af97ff14ccb3790a`**
+- SHA-256 de `sw.js` : **`4365762d2003b3dfea6c1036eddf73ceb12d3e1b9d0715c2b14a38b3f777806d`**
 - SHA-256 de `src-tauri/src/main.rs` : **`4369ab0195b524c990f9ea9bf88def66d8290d7c2935afd09d7b7522f9ef1290`**
 - SHA-256 de `src-tauri/tauri.conf.json` : **`40fe79e2547837c74b47b3eff6b7a2c804a0c7559c7d5e5ccabf460cd61ce2d2`**
 

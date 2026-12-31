@@ -2,8 +2,8 @@
   "meta": {
     "name": "Calliope — graphe complet de l’application",
     "version": "1.2.1",
-    "commit": "3f65186",
-    "generatedAt": "2026-12-31T09:26:38.137996+00:00",
+    "commit": "221f74d",
+    "generatedAt": "2026-12-31T12:04:30.491947+00:00",
     "scope": "Fichiers de l’application, modules, fonctions JavaScript et Rust, principaux appels directs, événements DOM, IPC Tauri, données, stockages, API navigateur, exports, API IA, tests et liens.",
     "notes": [
       "Les fonctions anonymes et callbacks sont rattachés à leur module plutôt qu’à des nœuds séparés.",
@@ -12,10 +12,10 @@
     ],
     "sources": {
       "Calliope.html": {
-        "sha256": "aa635c9ca827876e4507a1cc377c4a4ea98787e14db20026e44ed52f32f38b9b"
+        "sha256": "e366e78a9e387364843675b2e82afce390fd1ce2a6d6ca63af97ff14ccb3790a"
       },
       "sw.js": {
-        "sha256": "363f7831f59e0a476bbbe6d8d482f9dcedcf62584f3291a4f0f76cdded21da77"
+        "sha256": "4365762d2003b3dfea6c1036eddf73ceb12d3e1b9d0715c2b14a38b3f777806d"
       },
       "src-tauri/src/main.rs": {
         "sha256": "4369ab0195b524c990f9ea9bf88def66d8290d7c2935afd09d7b7522f9ef1290"
@@ -24,7 +24,7 @@
         "sha256": "40fe79e2547837c74b47b3eff6b7a2c804a0c7559c7d5e5ccabf460cd61ce2d2"
       }
     },
-    "cache": "calliope-v3",
+    "cache": "calliope-v4",
     "counts": {
       "nodes": 246,
       "edges": 493,
@@ -306,7 +306,7 @@
       "description": "Thèmes, mise en page, éditeur, aperçu, impression et responsive.",
       "path": "Calliope.html",
       "line": 18,
-      "endLine": 1121
+      "endLine": 1128
     },
     {
       "id": "module-guide",
@@ -316,7 +316,7 @@
       "description": "Mode d’emploi Markdown pour les assistants qui pilotent la page.",
       "path": "Calliope.html",
       "line": 14,
-      "endLine": 1190
+      "endLine": 1197
     },
     {
       "id": "module-icons",
@@ -325,8 +325,8 @@
       "group": "interface",
       "description": "Symboles SVG internes utilisés par les contrôles.",
       "path": "Calliope.html",
-      "line": 1192,
-      "endLine": 1226
+      "line": 1199,
+      "endLine": 1233
     },
     {
       "id": "module-header",
@@ -335,8 +335,8 @@
       "group": "interface",
       "description": "Fichiers, modes, vues, thème, installation et menu principal.",
       "path": "Calliope.html",
-      "line": 1227,
-      "endLine": 1323
+      "line": 1234,
+      "endLine": 1330
     },
     {
       "id": "module-toolbar",
@@ -345,8 +345,8 @@
       "group": "interface",
       "description": "Commandes d’insertion et de transformation Markdown.",
       "path": "Calliope.html",
-      "line": 1324,
-      "endLine": 1381
+      "line": 1331,
+      "endLine": 1388
     },
     {
       "id": "module-main",
@@ -355,8 +355,8 @@
       "group": "interface",
       "description": "Superposition éditeur/coloration et panneau d’aperçu.",
       "path": "Calliope.html",
-      "line": 1382,
-      "endLine": 1393
+      "line": 1389,
+      "endLine": 1400
     },
     {
       "id": "module-status",
@@ -365,8 +365,8 @@
       "group": "interface",
       "description": "Statistiques, contexte, modes et position du curseur.",
       "path": "Calliope.html",
-      "line": 1394,
-      "endLine": 1421
+      "line": 1401,
+      "endLine": 1428
     },
     {
       "id": "module-export-css",
@@ -375,8 +375,8 @@
       "group": "exports",
       "description": "CSS autonome injecté dans les exports HTML.",
       "path": "Calliope.html",
-      "line": 1422,
-      "endLine": 1479
+      "line": 1429,
+      "endLine": 1486
     },
     {
       "id": "module-markdown",
@@ -385,8 +385,8 @@
       "group": "markdown",
       "description": "Parseur Markdown maison en passes blocs puis inline.",
       "path": "Calliope.html",
-      "line": 1482,
-      "endLine": 1827
+      "line": 1489,
+      "endLine": 1834
     },
     {
       "id": "module-highlighter",
@@ -395,8 +395,8 @@
       "group": "coloration",
       "description": "Calque de coloration aligné au caractère près sur le textarea.",
       "path": "Calliope.html",
-      "line": 1830,
-      "endLine": 1954
+      "line": 1837,
+      "endLine": 1961
     },
     {
       "id": "module-app",
@@ -405,8 +405,8 @@
       "group": "application",
       "description": "Logique applicative et démarrage de Calliope.",
       "path": "Calliope.html",
-      "line": 1957,
-      "endLine": 4029
+      "line": 1964,
+      "endLine": 4036
     },
     {
       "id": "module-prefs",
@@ -415,8 +415,8 @@
       "group": "donnees",
       "description": "Chargement, migration et sauvegarde des préférences et du document.",
       "path": "Calliope.html",
-      "line": 2002,
-      "endLine": 2057
+      "line": 2009,
+      "endLine": 2064
     },
     {
       "id": "module-look",
@@ -425,8 +425,8 @@
       "group": "application",
       "description": "Thème, police, dimensions, vues et états visuels des contrôles.",
       "path": "Calliope.html",
-      "line": 2058,
-      "endLine": 2116
+      "line": 2065,
+      "endLine": 2123
     },
     {
       "id": "module-render",
@@ -435,8 +435,8 @@
       "group": "application",
       "description": "Coloration, aperçu différé, statistiques et état du document.",
       "path": "Calliope.html",
-      "line": 2117,
-      "endLine": 2207
+      "line": 2124,
+      "endLine": 2214
     },
     {
       "id": "module-scroll",
@@ -445,8 +445,8 @@
       "group": "application",
       "description": "Machine à écrire et synchronisation bidirectionnelle par ancres.",
       "path": "Calliope.html",
-      "line": 2208,
-      "endLine": 2326
+      "line": 2215,
+      "endLine": 2333
     },
     {
       "id": "module-input",
@@ -455,8 +455,8 @@
       "group": "application",
       "description": "Événements du textarea, raccourcis, insertions et contexte au curseur.",
       "path": "Calliope.html",
-      "line": 2327,
-      "endLine": 2814
+      "line": 2334,
+      "endLine": 2821
     },
     {
       "id": "module-recents",
@@ -465,8 +465,8 @@
       "group": "fichiers",
       "description": "Historique local et descripteurs de fichiers dans IndexedDB.",
       "path": "Calliope.html",
-      "line": 2815,
-      "endLine": 2979
+      "line": 2822,
+      "endLine": 2986
     },
     {
       "id": "module-files",
@@ -475,8 +475,8 @@
       "group": "fichiers",
       "description": "Ouverture, enregistrement, téléchargements, exports et glisser-déposer.",
       "path": "Calliope.html",
-      "line": 2980,
-      "endLine": 3244
+      "line": 2987,
+      "endLine": 3251
     },
     {
       "id": "module-desktop-bridge",
@@ -485,8 +485,8 @@
       "group": "desktop",
       "description": "Ouverture et enregistrement natifs via window.__TAURI__.",
       "path": "Calliope.html",
-      "line": 3087,
-      "endLine": 3154
+      "line": 3094,
+      "endLine": 3161
     },
     {
       "id": "module-ui",
@@ -495,8 +495,8 @@
       "group": "interface",
       "description": "Contrôles, vues, modes, raccourcis, plein écran et fenêtres modales.",
       "path": "Calliope.html",
-      "line": 3245,
-      "endLine": 3648
+      "line": 3252,
+      "endLine": 3655
     },
     {
       "id": "module-tooltips",
@@ -505,8 +505,8 @@
       "group": "interface",
       "description": "Infobulles thèmeés et adaptation des raccourcis à la plateforme.",
       "path": "Calliope.html",
-      "line": 3649,
-      "endLine": 3724
+      "line": 3656,
+      "endLine": 3731
     },
     {
       "id": "module-sample",
@@ -515,8 +515,8 @@
       "group": "application",
       "description": "Contenu Markdown initial et commande de rechargement de l’exemple.",
       "path": "Calliope.html",
-      "line": 3725,
-      "endLine": 3769
+      "line": 3732,
+      "endLine": 3776
     },
     {
       "id": "module-pwa",
@@ -525,8 +525,8 @@
       "group": "pwa",
       "description": "Logo, manifeste dynamique, icônes, installation et service worker.",
       "path": "Calliope.html",
-      "line": 3770,
-      "endLine": 3968
+      "line": 3777,
+      "endLine": 3975
     },
     {
       "id": "module-ai",
@@ -535,8 +535,8 @@
       "group": "ia",
       "description": "Objet window.calliope gelé et protection des modifications non enregistrées.",
       "path": "Calliope.html",
-      "line": 3969,
-      "endLine": 4004
+      "line": 3976,
+      "endLine": 4011
     },
     {
       "id": "module-startup",
@@ -545,8 +545,8 @@
       "group": "application",
       "description": "Initialisation des préférences, de l’interface, de la PWA et du document.",
       "path": "Calliope.html",
-      "line": 4005,
-      "endLine": 4028
+      "line": 4012,
+      "endLine": 4035
     },
     {
       "id": "module-test",
@@ -555,8 +555,8 @@
       "group": "tests",
       "description": "Treize mesures sur l’éditeur réel avec #test-alignement.",
       "path": "Calliope.html",
-      "line": 4032,
-      "endLine": 4212
+      "line": 4039,
+      "endLine": 4219
     },
     {
       "id": "module-sw",
@@ -575,7 +575,7 @@
       "group": "markdown",
       "description": "Fonction déclarée dans markdown.js.",
       "path": "Calliope.html",
-      "line": 1491,
+      "line": 1498,
       "module": "module-markdown"
     },
     {
@@ -585,7 +585,7 @@
       "group": "markdown",
       "description": "Fonction déclarée dans markdown.js.",
       "path": "Calliope.html",
-      "line": 1496,
+      "line": 1503,
       "module": "module-markdown"
     },
     {
@@ -595,7 +595,7 @@
       "group": "markdown",
       "description": "Fonction déclarée dans markdown.js.",
       "path": "Calliope.html",
-      "line": 1504,
+      "line": 1511,
       "module": "module-markdown"
     },
     {
@@ -605,7 +605,7 @@
       "group": "markdown",
       "description": "Fonction déclarée dans markdown.js.",
       "path": "Calliope.html",
-      "line": 1531,
+      "line": 1538,
       "module": "module-markdown"
     },
     {
@@ -615,7 +615,7 @@
       "group": "markdown",
       "description": "Fonction déclarée dans markdown.js.",
       "path": "Calliope.html",
-      "line": 1598,
+      "line": 1605,
       "module": "module-markdown"
     },
     {
@@ -625,7 +625,7 @@
       "group": "markdown",
       "description": "Fonction déclarée dans markdown.js.",
       "path": "Calliope.html",
-      "line": 1600,
+      "line": 1607,
       "module": "module-markdown"
     },
     {
@@ -635,7 +635,7 @@
       "group": "markdown",
       "description": "Fonction déclarée dans markdown.js.",
       "path": "Calliope.html",
-      "line": 1607,
+      "line": 1614,
       "module": "module-markdown"
     },
     {
@@ -645,7 +645,7 @@
       "group": "markdown",
       "description": "Fonction déclarée dans markdown.js.",
       "path": "Calliope.html",
-      "line": 1611,
+      "line": 1618,
       "module": "module-markdown"
     },
     {
@@ -655,7 +655,7 @@
       "group": "markdown",
       "description": "Fonction déclarée dans markdown.js.",
       "path": "Calliope.html",
-      "line": 1614,
+      "line": 1621,
       "module": "module-markdown"
     },
     {
@@ -665,7 +665,7 @@
       "group": "markdown",
       "description": "Fonction déclarée dans markdown.js.",
       "path": "Calliope.html",
-      "line": 1743,
+      "line": 1750,
       "module": "module-markdown"
     },
     {
@@ -675,7 +675,7 @@
       "group": "markdown",
       "description": "Fonction déclarée dans markdown.js.",
       "path": "Calliope.html",
-      "line": 1803,
+      "line": 1810,
       "module": "module-markdown"
     },
     {
@@ -685,7 +685,7 @@
       "group": "coloration",
       "description": "Fonction déclarée dans highlight.js.",
       "path": "Calliope.html",
-      "line": 1838,
+      "line": 1845,
       "module": "module-highlighter"
     },
     {
@@ -695,7 +695,7 @@
       "group": "coloration",
       "description": "Fonction déclarée dans highlight.js.",
       "path": "Calliope.html",
-      "line": 1842,
+      "line": 1849,
       "module": "module-highlighter"
     },
     {
@@ -705,7 +705,7 @@
       "group": "coloration",
       "description": "Fonction déclarée dans highlight.js.",
       "path": "Calliope.html",
-      "line": 1856,
+      "line": 1863,
       "module": "module-highlighter"
     },
     {
@@ -715,7 +715,7 @@
       "group": "coloration",
       "description": "Fonction déclarée dans highlight.js.",
       "path": "Calliope.html",
-      "line": 1875,
+      "line": 1882,
       "module": "module-highlighter"
     },
     {
@@ -725,7 +725,7 @@
       "group": "coloration",
       "description": "Fonction déclarée dans highlight.js.",
       "path": "Calliope.html",
-      "line": 1938,
+      "line": 1945,
       "module": "module-highlighter"
     },
     {
@@ -735,7 +735,7 @@
       "group": "donnees",
       "description": "Fonction déclarée dans 1. Préférences persistantes.",
       "path": "Calliope.html",
-      "line": 2005,
+      "line": 2012,
       "module": "module-prefs"
     },
     {
@@ -745,7 +745,7 @@
       "group": "donnees",
       "description": "Fonction déclarée dans 1. Préférences persistantes.",
       "path": "Calliope.html",
-      "line": 2034,
+      "line": 2041,
       "module": "module-prefs"
     },
     {
@@ -755,7 +755,7 @@
       "group": "donnees",
       "description": "Fonction déclarée dans 1. Préférences persistantes.",
       "path": "Calliope.html",
-      "line": 2047,
+      "line": 2054,
       "module": "module-prefs"
     },
     {
@@ -765,7 +765,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 2. Apparence et modes.",
       "path": "Calliope.html",
-      "line": 2063,
+      "line": 2070,
       "module": "module-look"
     },
     {
@@ -775,7 +775,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 2. Apparence et modes.",
       "path": "Calliope.html",
-      "line": 2071,
+      "line": 2078,
       "module": "module-look"
     },
     {
@@ -785,7 +785,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 2. Apparence et modes.",
       "path": "Calliope.html",
-      "line": 2081,
+      "line": 2088,
       "module": "module-look"
     },
     {
@@ -795,7 +795,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 2. Apparence et modes.",
       "path": "Calliope.html",
-      "line": 2087,
+      "line": 2094,
       "module": "module-look"
     },
     {
@@ -805,7 +805,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 3. Rendu.",
       "path": "Calliope.html",
-      "line": 2120,
+      "line": 2127,
       "module": "module-render"
     },
     {
@@ -815,7 +815,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 3. Rendu.",
       "path": "Calliope.html",
-      "line": 2127,
+      "line": 2134,
       "module": "module-render"
     },
     {
@@ -825,7 +825,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 3. Rendu.",
       "path": "Calliope.html",
-      "line": 2144,
+      "line": 2151,
       "module": "module-render"
     },
     {
@@ -835,7 +835,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 3. Rendu.",
       "path": "Calliope.html",
-      "line": 2158,
+      "line": 2165,
       "module": "module-render"
     },
     {
@@ -845,7 +845,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 3. Rendu.",
       "path": "Calliope.html",
-      "line": 2164,
+      "line": 2171,
       "module": "module-render"
     },
     {
@@ -855,7 +855,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 3. Rendu.",
       "path": "Calliope.html",
-      "line": 2171,
+      "line": 2178,
       "module": "module-render"
     },
     {
@@ -865,7 +865,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 3. Rendu.",
       "path": "Calliope.html",
-      "line": 2194,
+      "line": 2201,
       "module": "module-render"
     },
     {
@@ -875,7 +875,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 3. Rendu.",
       "path": "Calliope.html",
-      "line": 2200,
+      "line": 2207,
       "module": "module-render"
     },
     {
@@ -885,7 +885,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 4. Défilement.",
       "path": "Calliope.html",
-      "line": 2211,
+      "line": 2218,
       "module": "module-scroll"
     },
     {
@@ -895,7 +895,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 4. Défilement.",
       "path": "Calliope.html",
-      "line": 2229,
+      "line": 2236,
       "module": "module-scroll"
     },
     {
@@ -905,7 +905,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 4. Défilement.",
       "path": "Calliope.html",
-      "line": 2234,
+      "line": 2241,
       "module": "module-scroll"
     },
     {
@@ -915,7 +915,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 4. Défilement.",
       "path": "Calliope.html",
-      "line": 2240,
+      "line": 2247,
       "module": "module-scroll"
     },
     {
@@ -925,7 +925,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 4. Défilement.",
       "path": "Calliope.html",
-      "line": 2252,
+      "line": 2259,
       "module": "module-scroll"
     },
     {
@@ -935,7 +935,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 4. Défilement.",
       "path": "Calliope.html",
-      "line": 2267,
+      "line": 2274,
       "module": "module-scroll"
     },
     {
@@ -945,7 +945,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 4. Défilement.",
       "path": "Calliope.html",
-      "line": 2282,
+      "line": 2289,
       "module": "module-scroll"
     },
     {
@@ -955,7 +955,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 4. Défilement.",
       "path": "Calliope.html",
-      "line": 2289,
+      "line": 2296,
       "module": "module-scroll"
     },
     {
@@ -965,7 +965,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 4. Défilement.",
       "path": "Calliope.html",
-      "line": 2303,
+      "line": 2310,
       "module": "module-scroll"
     },
     {
@@ -975,7 +975,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2341,
+      "line": 2348,
       "module": "module-input"
     },
     {
@@ -985,7 +985,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2357,
+      "line": 2364,
       "module": "module-input"
     },
     {
@@ -995,7 +995,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2365,
+      "line": 2372,
       "module": "module-input"
     },
     {
@@ -1005,7 +1005,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2473,
+      "line": 2480,
       "module": "module-input"
     },
     {
@@ -1015,7 +1015,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2495,
+      "line": 2502,
       "module": "module-input"
     },
     {
@@ -1025,7 +1025,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2503,
+      "line": 2510,
       "module": "module-input"
     },
     {
@@ -1035,7 +1035,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2516,
+      "line": 2523,
       "module": "module-input"
     },
     {
@@ -1045,7 +1045,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2529,
+      "line": 2536,
       "module": "module-input"
     },
     {
@@ -1055,7 +1055,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2541,
+      "line": 2548,
       "module": "module-input"
     },
     {
@@ -1065,7 +1065,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2563,
+      "line": 2570,
       "module": "module-input"
     },
     {
@@ -1075,7 +1075,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2572,
+      "line": 2579,
       "module": "module-input"
     },
     {
@@ -1085,7 +1085,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2582,
+      "line": 2589,
       "module": "module-input"
     },
     {
@@ -1095,7 +1095,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2593,
+      "line": 2600,
       "module": "module-input"
     },
     {
@@ -1105,7 +1105,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2600,
+      "line": 2607,
       "module": "module-input"
     },
     {
@@ -1115,7 +1115,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2609,
+      "line": 2616,
       "module": "module-input"
     },
     {
@@ -1125,7 +1125,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2631,
+      "line": 2638,
       "module": "module-input"
     },
     {
@@ -1135,7 +1135,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2640,
+      "line": 2647,
       "module": "module-input"
     },
     {
@@ -1145,7 +1145,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2659,
+      "line": 2666,
       "module": "module-input"
     },
     {
@@ -1155,7 +1155,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2668,
+      "line": 2675,
       "module": "module-input"
     },
     {
@@ -1165,7 +1165,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2678,
+      "line": 2685,
       "module": "module-input"
     },
     {
@@ -1175,7 +1175,7 @@
       "group": "application",
       "description": "Fonction déclarée dans 5. Saisie et formatage.",
       "path": "Calliope.html",
-      "line": 2682,
+      "line": 2689,
       "module": "module-input"
     },
     {
@@ -1185,7 +1185,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 6. Documents récents.",
       "path": "Calliope.html",
-      "line": 2826,
+      "line": 2833,
       "module": "module-recents"
     },
     {
@@ -1195,7 +1195,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 6. Documents récents.",
       "path": "Calliope.html",
-      "line": 2844,
+      "line": 2851,
       "module": "module-recents"
     },
     {
@@ -1205,7 +1205,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 6. Documents récents.",
       "path": "Calliope.html",
-      "line": 2849,
+      "line": 2856,
       "module": "module-recents"
     },
     {
@@ -1215,7 +1215,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 6. Documents récents.",
       "path": "Calliope.html",
-      "line": 2855,
+      "line": 2862,
       "module": "module-recents"
     },
     {
@@ -1225,7 +1225,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 6. Documents récents.",
       "path": "Calliope.html",
-      "line": 2877,
+      "line": 2884,
       "module": "module-recents"
     },
     {
@@ -1235,7 +1235,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 6. Documents récents.",
       "path": "Calliope.html",
-      "line": 2882,
+      "line": 2889,
       "module": "module-recents"
     },
     {
@@ -1245,7 +1245,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 6. Documents récents.",
       "path": "Calliope.html",
-      "line": 2888,
+      "line": 2895,
       "module": "module-recents"
     },
     {
@@ -1255,7 +1255,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 6. Documents récents.",
       "path": "Calliope.html",
-      "line": 2900,
+      "line": 2907,
       "module": "module-recents"
     },
     {
@@ -1265,7 +1265,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 6. Documents récents.",
       "path": "Calliope.html",
-      "line": 2925,
+      "line": 2932,
       "module": "module-recents"
     },
     {
@@ -1275,7 +1275,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 7. Fichiers et exports.",
       "path": "Calliope.html",
-      "line": 2983,
+      "line": 2990,
       "module": "module-files"
     },
     {
@@ -1285,7 +1285,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 7. Fichiers et exports.",
       "path": "Calliope.html",
-      "line": 2990,
+      "line": 2997,
       "module": "module-files"
     },
     {
@@ -1295,7 +1295,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 7. Fichiers et exports.",
       "path": "Calliope.html",
-      "line": 3023,
+      "line": 3030,
       "module": "module-files"
     },
     {
@@ -1305,7 +1305,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 7. Fichiers et exports.",
       "path": "Calliope.html",
-      "line": 3034,
+      "line": 3041,
       "module": "module-files"
     },
     {
@@ -1315,7 +1315,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 7. Fichiers et exports.",
       "path": "Calliope.html",
-      "line": 3043,
+      "line": 3050,
       "module": "module-files"
     },
     {
@@ -1325,7 +1325,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 7. Fichiers et exports.",
       "path": "Calliope.html",
-      "line": 3081,
+      "line": 3088,
       "module": "module-files"
     },
     {
@@ -1335,7 +1335,7 @@
       "group": "desktop",
       "description": "Fonction déclarée dans Pont desktop JavaScript.",
       "path": "Calliope.html",
-      "line": 3087,
+      "line": 3094,
       "module": "module-desktop-bridge"
     },
     {
@@ -1345,7 +1345,7 @@
       "group": "desktop",
       "description": "Fonction déclarée dans Pont desktop JavaScript.",
       "path": "Calliope.html",
-      "line": 3091,
+      "line": 3098,
       "module": "module-desktop-bridge"
     },
     {
@@ -1355,7 +1355,7 @@
       "group": "desktop",
       "description": "Fonction déclarée dans Pont desktop JavaScript.",
       "path": "Calliope.html",
-      "line": 3095,
+      "line": 3102,
       "module": "module-desktop-bridge"
     },
     {
@@ -1365,7 +1365,7 @@
       "group": "desktop",
       "description": "Fonction déclarée dans Pont desktop JavaScript.",
       "path": "Calliope.html",
-      "line": 3107,
+      "line": 3114,
       "module": "module-desktop-bridge"
     },
     {
@@ -1375,7 +1375,7 @@
       "group": "desktop",
       "description": "Fonction déclarée dans Pont desktop JavaScript.",
       "path": "Calliope.html",
-      "line": 3129,
+      "line": 3136,
       "module": "module-desktop-bridge"
     },
     {
@@ -1385,7 +1385,7 @@
       "group": "desktop",
       "description": "Fonction déclarée dans Pont desktop JavaScript.",
       "path": "Calliope.html",
-      "line": 3147,
+      "line": 3154,
       "module": "module-desktop-bridge"
     },
     {
@@ -1395,7 +1395,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 7. Fichiers et exports.",
       "path": "Calliope.html",
-      "line": 3155,
+      "line": 3162,
       "module": "module-files"
     },
     {
@@ -1405,7 +1405,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 7. Fichiers et exports.",
       "path": "Calliope.html",
-      "line": 3160,
+      "line": 3167,
       "module": "module-files"
     },
     {
@@ -1415,7 +1415,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 7. Fichiers et exports.",
       "path": "Calliope.html",
-      "line": 3185,
+      "line": 3192,
       "module": "module-files"
     },
     {
@@ -1425,7 +1425,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 7. Fichiers et exports.",
       "path": "Calliope.html",
-      "line": 3194,
+      "line": 3201,
       "module": "module-files"
     },
     {
@@ -1435,7 +1435,7 @@
       "group": "fichiers",
       "description": "Fonction déclarée dans 7. Fichiers et exports.",
       "path": "Calliope.html",
-      "line": 3201,
+      "line": 3208,
       "module": "module-files"
     },
     {
@@ -1445,7 +1445,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3248,
+      "line": 3255,
       "module": "module-ui"
     },
     {
@@ -1455,7 +1455,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3277,
+      "line": 3284,
       "module": "module-ui"
     },
     {
@@ -1465,7 +1465,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3299,
+      "line": 3306,
       "module": "module-ui"
     },
     {
@@ -1475,7 +1475,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3304,
+      "line": 3311,
       "module": "module-ui"
     },
     {
@@ -1485,7 +1485,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3316,
+      "line": 3323,
       "module": "module-ui"
     },
     {
@@ -1495,7 +1495,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3340,
+      "line": 3347,
       "module": "module-ui"
     },
     {
@@ -1505,7 +1505,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3436,
+      "line": 3443,
       "module": "module-ui"
     },
     {
@@ -1515,7 +1515,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3458,
+      "line": 3465,
       "module": "module-ui"
     },
     {
@@ -1525,7 +1525,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3461,
+      "line": 3468,
       "module": "module-ui"
     },
     {
@@ -1535,7 +1535,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3537,
+      "line": 3544,
       "module": "module-ui"
     },
     {
@@ -1545,7 +1545,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3546,
+      "line": 3553,
       "module": "module-ui"
     },
     {
@@ -1555,7 +1555,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3561,
+      "line": 3568,
       "module": "module-ui"
     },
     {
@@ -1565,7 +1565,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 8. Interface et dialogues.",
       "path": "Calliope.html",
-      "line": 3631,
+      "line": 3638,
       "module": "module-ui"
     },
     {
@@ -1575,7 +1575,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 9. Bulles d’aide.",
       "path": "Calliope.html",
-      "line": 3658,
+      "line": 3665,
       "module": "module-tooltips"
     },
     {
@@ -1585,7 +1585,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 9. Bulles d’aide.",
       "path": "Calliope.html",
-      "line": 3665,
+      "line": 3672,
       "module": "module-tooltips"
     },
     {
@@ -1595,7 +1595,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 9. Bulles d’aide.",
       "path": "Calliope.html",
-      "line": 3671,
+      "line": 3678,
       "module": "module-tooltips"
     },
     {
@@ -1605,7 +1605,7 @@
       "group": "interface",
       "description": "Fonction déclarée dans 9. Bulles d’aide.",
       "path": "Calliope.html",
-      "line": 3698,
+      "line": 3705,
       "module": "module-tooltips"
     },
     {
@@ -1615,7 +1615,7 @@
       "group": "pwa",
       "description": "Fonction déclarée dans 11. Identité et installation.",
       "path": "Calliope.html",
-      "line": 3788,
+      "line": 3795,
       "module": "module-pwa"
     },
     {
@@ -1625,7 +1625,7 @@
       "group": "pwa",
       "description": "Fonction déclarée dans 11. Identité et installation.",
       "path": "Calliope.html",
-      "line": 3806,
+      "line": 3813,
       "module": "module-pwa"
     },
     {
@@ -1635,7 +1635,7 @@
       "group": "pwa",
       "description": "Fonction déclarée dans 11. Identité et installation.",
       "path": "Calliope.html",
-      "line": 3811,
+      "line": 3818,
       "module": "module-pwa"
     },
     {
@@ -1645,7 +1645,7 @@
       "group": "pwa",
       "description": "Fonction déclarée dans 11. Identité et installation.",
       "path": "Calliope.html",
-      "line": 3818,
+      "line": 3825,
       "module": "module-pwa"
     },
     {
@@ -1655,7 +1655,7 @@
       "group": "pwa",
       "description": "Fonction déclarée dans 11. Identité et installation.",
       "path": "Calliope.html",
-      "line": 3854,
+      "line": 3861,
       "module": "module-pwa"
     },
     {
@@ -1665,7 +1665,7 @@
       "group": "pwa",
       "description": "Fonction déclarée dans 11. Identité et installation.",
       "path": "Calliope.html",
-      "line": 3880,
+      "line": 3887,
       "module": "module-pwa"
     },
     {
@@ -1675,7 +1675,7 @@
       "group": "pwa",
       "description": "Fonction déclarée dans 11. Identité et installation.",
       "path": "Calliope.html",
-      "line": 3903,
+      "line": 3910,
       "module": "module-pwa"
     },
     {
@@ -1685,7 +1685,7 @@
       "group": "pwa",
       "description": "Fonction déclarée dans 11. Identité et installation.",
       "path": "Calliope.html",
-      "line": 3911,
+      "line": 3918,
       "module": "module-pwa"
     },
     {
@@ -1695,7 +1695,7 @@
       "group": "pwa",
       "description": "Fonction déclarée dans 11. Identité et installation.",
       "path": "Calliope.html",
-      "line": 3918,
+      "line": 3925,
       "module": "module-pwa"
     },
     {
@@ -1705,7 +1705,7 @@
       "group": "pwa",
       "description": "Fonction déclarée dans 11. Identité et installation.",
       "path": "Calliope.html",
-      "line": 3926,
+      "line": 3933,
       "module": "module-pwa"
     },
     {
@@ -1715,7 +1715,7 @@
       "group": "pwa",
       "description": "Fonction déclarée dans 11. Identité et installation.",
       "path": "Calliope.html",
-      "line": 3931,
+      "line": 3938,
       "module": "module-pwa"
     },
     {
@@ -1725,7 +1725,7 @@
       "group": "tests",
       "description": "Fonction déclarée dans Test d’alignement.",
       "path": "Calliope.html",
-      "line": 4071,
+      "line": 4078,
       "module": "module-test"
     },
     {
@@ -1735,7 +1735,7 @@
       "group": "tests",
       "description": "Fonction déclarée dans Test d’alignement.",
       "path": "Calliope.html",
-      "line": 4081,
+      "line": 4088,
       "module": "module-test"
     },
     {
@@ -1745,7 +1745,7 @@
       "group": "tests",
       "description": "Fonction déclarée dans Test d’alignement.",
       "path": "Calliope.html",
-      "line": 4087,
+      "line": 4094,
       "module": "module-test"
     },
     {
@@ -1755,7 +1755,7 @@
       "group": "tests",
       "description": "Fonction déclarée dans Test d’alignement.",
       "path": "Calliope.html",
-      "line": 4101,
+      "line": 4108,
       "module": "module-test"
     },
     {
@@ -1765,7 +1765,7 @@
       "group": "tests",
       "description": "Fonction déclarée dans Test d’alignement.",
       "path": "Calliope.html",
-      "line": 4114,
+      "line": 4121,
       "module": "module-test"
     },
     {
@@ -1775,7 +1775,7 @@
       "group": "tests",
       "description": "Fonction déclarée dans Test d’alignement.",
       "path": "Calliope.html",
-      "line": 4121,
+      "line": 4128,
       "module": "module-test"
     },
     {
@@ -1785,7 +1785,7 @@
       "group": "tests",
       "description": "Fonction déclarée dans Test d’alignement.",
       "path": "Calliope.html",
-      "line": 4128,
+      "line": 4135,
       "module": "module-test"
     },
     {
@@ -1795,7 +1795,7 @@
       "group": "exports",
       "description": "Feuille de style autonome pour les documents exportés.",
       "path": "Calliope.html",
-      "line": 1429
+      "line": 1436
     },
     {
       "id": "api-markdown",
@@ -1804,7 +1804,7 @@
       "group": "markdown",
       "description": "API render, escapeHtml et slugify du parseur.",
       "path": "Calliope.html",
-      "line": 1825
+      "line": 1832
     },
     {
       "id": "api-highlighter",
@@ -1813,7 +1813,7 @@
       "group": "coloration",
       "description": "API render du calque de coloration.",
       "path": "Calliope.html",
-      "line": 1952
+      "line": 1959
     },
     {
       "id": "api-calliope",
@@ -1822,7 +1822,7 @@
       "group": "ia",
       "description": "Interface gelée destinée aux assistants et agents IA.",
       "path": "Calliope.html",
-      "line": 3979
+      "line": 3986
     },
     {
       "id": "test-result",
@@ -1831,7 +1831,7 @@
       "group": "tests",
       "description": "Verdict booléen global du test d’alignement.",
       "path": "Calliope.html",
-      "line": 4210
+      "line": 4217
     },
     {
       "id": "ui-header",
@@ -1840,7 +1840,7 @@
       "group": "interface",
       "description": "Contrôles généraux et sélecteur de vue.",
       "path": "Calliope.html",
-      "line": 1228
+      "line": 1235
     },
     {
       "id": "ui-toolbar",
@@ -1849,7 +1849,7 @@
       "group": "interface",
       "description": "Boutons de transformation du Markdown.",
       "path": "Calliope.html",
-      "line": 1325
+      "line": 1332
     },
     {
       "id": "ui-editor",
@@ -1858,7 +1858,7 @@
       "group": "interface",
       "description": "Zone de saisie Markdown et source de vérité du document.",
       "path": "Calliope.html",
-      "line": 1146
+      "line": 1153
     },
     {
       "id": "ui-highlight",
@@ -1867,7 +1867,7 @@
       "group": "interface",
       "description": "Calque coloré superposé au textarea.",
       "path": "Calliope.html",
-      "line": 1385
+      "line": 1392
     },
     {
       "id": "ui-preview",
@@ -1876,7 +1876,7 @@
       "group": "interface",
       "description": "Rendu HTML avec ancres data-line.",
       "path": "Calliope.html",
-      "line": 1390
+      "line": 1397
     },
     {
       "id": "ui-status",
@@ -1885,7 +1885,7 @@
       "group": "interface",
       "description": "Compteurs, contexte et position du curseur.",
       "path": "Calliope.html",
-      "line": 1395
+      "line": 1402
     },
     {
       "id": "ui-menu",
@@ -1894,7 +1894,7 @@
       "group": "interface",
       "description": "Préférences, exports, exemple, aide et à propos.",
       "path": "Calliope.html",
-      "line": 1267
+      "line": 1274
     },
     {
       "id": "ui-recents",
@@ -1903,7 +1903,7 @@
       "group": "interface",
       "description": "Liste des douze derniers documents.",
       "path": "Calliope.html",
-      "line": 1232
+      "line": 1239
     },
     {
       "id": "ui-modal",
@@ -1912,7 +1912,7 @@
       "group": "interface",
       "description": "À propos, raccourcis et guide d’installation.",
       "path": "Calliope.html",
-      "line": 1408
+      "line": 1415
     },
     {
       "id": "ui-file-input",
@@ -1921,7 +1921,7 @@
       "group": "interface",
       "description": "Repli de sélection de fichier local.",
       "path": "Calliope.html",
-      "line": 1418
+      "line": 1425
     },
     {
       "id": "ui-install",
@@ -1930,7 +1930,7 @@
       "group": "interface",
       "description": "Bouton et entrée de menu d’installation PWA.",
       "path": "Calliope.html",
-      "line": 1256
+      "line": 1263
     },
     {
       "id": "ui-logo",
@@ -1939,7 +1939,7 @@
       "group": "interface",
       "description": "Source SVG des icônes et du manifeste.",
       "path": "Calliope.html",
-      "line": 3880
+      "line": 3887
     },
     {
       "id": "state-app",
@@ -1948,7 +1948,7 @@
       "group": "application",
       "description": "Préférences, modes, vue, nom du fichier et indicateur dirty.",
       "path": "Calliope.html",
-      "line": 1941
+      "line": 1948
     },
     {
       "id": "state-handle",
@@ -1957,7 +1957,7 @@
       "group": "fichiers",
       "description": "Descripteur FileSystemFileHandle du fichier courant, ou null.",
       "path": "Calliope.html",
-      "line": 1994
+      "line": 2001
     },
     {
       "id": "state-desktop-path",
@@ -1966,7 +1966,7 @@
       "group": "desktop",
       "description": "Chemin natif du fichier desktop courant, ou null.",
       "path": "Calliope.html",
-      "line": 1995
+      "line": 2002
     },
     {
       "id": "data-infos",
@@ -1975,7 +1975,7 @@
       "group": "application",
       "description": "Fiche d’identité recopiée depuis AppInfo.json pour fonctionner en file://.",
       "path": "Calliope.html",
-      "line": 3516
+      "line": 3523
     },
     {
       "id": "data-sample",
@@ -1984,7 +1984,7 @@
       "group": "application",
       "description": "Document Markdown d’exemple chargé si aucun texte n’est restauré.",
       "path": "Calliope.html",
-      "line": 3728
+      "line": 3735
     },
     {
       "id": "api-tauri",
@@ -1993,7 +1993,7 @@
       "group": "desktop",
       "description": "API Tauri exposée dans la WebView native.",
       "path": "Calliope.html",
-      "line": 3091
+      "line": 3098
     },
     {
       "id": "store-prefs",
@@ -2002,7 +2002,7 @@
       "group": "donnees",
       "description": "Préférences sérialisées, version PREFS_V = 2.",
       "path": "Calliope.html",
-      "line": 2034
+      "line": 2041
     },
     {
       "id": "store-doc",
@@ -2011,7 +2011,7 @@
       "group": "donnees",
       "description": "Sauvegarde automatique du Markdown après 400 ms.",
       "path": "Calliope.html",
-      "line": 2047
+      "line": 2054
     },
     {
       "id": "store-name",
@@ -2020,7 +2020,7 @@
       "group": "donnees",
       "description": "Nom du document restauré au démarrage.",
       "path": "Calliope.html",
-      "line": 2047
+      "line": 2054
     },
     {
       "id": "store-recents",
@@ -2029,7 +2029,7 @@
       "group": "donnees",
       "description": "Métadonnées des douze documents récents.",
       "path": "Calliope.html",
-      "line": 2844
+      "line": 2851
     },
     {
       "id": "store-legacy",
@@ -2038,7 +2038,7 @@
       "group": "donnees",
       "description": "Ancien stockage migré une seule fois vers calliope:*.",
       "path": "Calliope.html",
-      "line": 2019
+      "line": 2026
     },
     {
       "id": "store-idb",
@@ -2047,7 +2047,7 @@
       "group": "donnees",
       "description": "Descripteurs de fichiers indexés par identifiant de document récent.",
       "path": "Calliope.html",
-      "line": 2826
+      "line": 2833
     },
     {
       "id": "store-cache",
@@ -2065,7 +2065,7 @@
       "group": "navigateur",
       "description": "Persistance synchrone des préférences, du texte et de l’historique.",
       "path": "Calliope.html",
-      "line": 2007
+      "line": 2014
     },
     {
       "id": "browser-indexeddb",
@@ -2074,7 +2074,7 @@
       "group": "navigateur",
       "description": "Persistance asynchrone des descripteurs de fichiers.",
       "path": "Calliope.html",
-      "line": 2829
+      "line": 2836
     },
     {
       "id": "browser-fs-access",
@@ -2083,7 +2083,7 @@
       "group": "navigateur",
       "description": "Ouverture et réécriture des fichiers avec autorisation.",
       "path": "Calliope.html",
-      "line": 2997
+      "line": 3004
     },
     {
       "id": "browser-download",
@@ -2092,7 +2092,7 @@
       "group": "navigateur",
       "description": "Repli d’enregistrement et génération des fichiers exportés.",
       "path": "Calliope.html",
-      "line": 3034
+      "line": 3041
     },
     {
       "id": "browser-print",
@@ -2101,7 +2101,7 @@
       "group": "navigateur",
       "description": "Boîte d’impression utilisée pour l’export PDF.",
       "path": "Calliope.html",
-      "line": 3189
+      "line": 3196
     },
     {
       "id": "browser-clipboard",
@@ -2110,7 +2110,7 @@
       "group": "navigateur",
       "description": "Copie HTML et Markdown, avec repli execCommand.",
       "path": "Calliope.html",
-      "line": 3194
+      "line": 3201
     },
     {
       "id": "browser-dragdrop",
@@ -2119,7 +2119,7 @@
       "group": "navigateur",
       "description": "Ouverture d’un fichier déposé et capture de son descripteur.",
       "path": "Calliope.html",
-      "line": 3210
+      "line": 3217
     },
     {
       "id": "browser-fullscreen",
@@ -2128,7 +2128,7 @@
       "group": "navigateur",
       "description": "Mode sans distraction et révélation de la barre en haut.",
       "path": "Calliope.html",
-      "line": 3436
+      "line": 3443
     },
     {
       "id": "browser-media",
@@ -2137,7 +2137,7 @@
       "group": "navigateur",
       "description": "Thème Auto selon prefers-color-scheme.",
       "path": "Calliope.html",
-      "line": 2061
+      "line": 2068
     },
     {
       "id": "browser-canvas",
@@ -2146,7 +2146,7 @@
       "group": "navigateur",
       "description": "Rasterisation du logo en icônes PNG 180, 192 et 512 px.",
       "path": "Calliope.html",
-      "line": 3911
+      "line": 3918
     },
     {
       "id": "browser-manifest",
@@ -2155,7 +2155,7 @@
       "group": "navigateur",
       "description": "Métadonnées et icônes de l’application installable.",
       "path": "Calliope.html",
-      "line": 3945
+      "line": 3952
     },
     {
       "id": "browser-service-worker",
@@ -2164,7 +2164,7 @@
       "group": "navigateur",
       "description": "Enregistrement de sw.js uniquement en HTTP(S).",
       "path": "Calliope.html",
-      "line": 3788
+      "line": 3795
     },
     {
       "id": "browser-cache-api",
@@ -2191,7 +2191,7 @@
       "group": "interface",
       "description": "Rendu seul ; double-clic pour modifier un passage.",
       "path": "Calliope.html",
-      "line": 3277
+      "line": 3284
     },
     {
       "id": "view-double",
@@ -2200,7 +2200,7 @@
       "group": "interface",
       "description": "Source et rendu côte à côte avec défilement synchronisé.",
       "path": "Calliope.html",
-      "line": 3277
+      "line": 3284
     },
     {
       "id": "view-edition",
@@ -2209,7 +2209,7 @@
       "group": "interface",
       "description": "Texte Markdown seul.",
       "path": "Calliope.html",
-      "line": 3277
+      "line": 3284
     },
     {
       "id": "mode-focus",
@@ -2218,7 +2218,7 @@
       "group": "application",
       "description": "Estompe tout sauf le paragraphe courant.",
       "path": "Calliope.html",
-      "line": 2127
+      "line": 2134
     },
     {
       "id": "mode-hemingway",
@@ -2227,7 +2227,7 @@
       "group": "application",
       "description": "Bloque effacement, coupe et annulation.",
       "path": "Calliope.html",
-      "line": 2399
+      "line": 2406
     },
     {
       "id": "mode-typewriter",
@@ -2236,7 +2236,7 @@
       "group": "application",
       "description": "Garde la ligne courante centrée.",
       "path": "Calliope.html",
-      "line": 2211
+      "line": 2218
     },
     {
       "id": "mode-zen",
@@ -2245,7 +2245,7 @@
       "group": "application",
       "description": "Masque l’interface et demande le plein écran.",
       "path": "Calliope.html",
-      "line": 3436
+      "line": 3443
     },
     {
       "id": "export-md",
@@ -2254,7 +2254,7 @@
       "group": "exports",
       "description": "Enregistrement ou téléchargement du fichier .md.",
       "path": "Calliope.html",
-      "line": 3043
+      "line": 3050
     },
     {
       "id": "export-html",
@@ -2263,7 +2263,7 @@
       "group": "exports",
       "description": "Document HTML avec CSS intégré et rendu Markdown.",
       "path": "Calliope.html",
-      "line": 3160
+      "line": 3167
     },
     {
       "id": "export-pdf",
@@ -2272,7 +2272,7 @@
       "group": "exports",
       "description": "Impression du rendu via la boîte de dialogue du navigateur.",
       "path": "Calliope.html",
-      "line": 3185
+      "line": 3192
     },
     {
       "id": "export-copy-html",
@@ -2281,7 +2281,7 @@
       "group": "exports",
       "description": "Rendu Markdown copié dans le presse-papiers.",
       "path": "Calliope.html",
-      "line": 3194
+      "line": 3201
     },
     {
       "id": "export-copy-md",
@@ -2290,7 +2290,7 @@
       "group": "exports",
       "description": "Source du document copiée dans le presse-papiers.",
       "path": "Calliope.html",
-      "line": 3194
+      "line": 3201
     },
     {
       "id": "url-app",
@@ -2353,7 +2353,7 @@
       "group": "ia",
       "description": "Renvoie le Markdown courant.",
       "path": "Calliope.html",
-      "line": 3981
+      "line": 3988
     },
     {
       "id": "ai-nom",
@@ -2362,7 +2362,7 @@
       "group": "ia",
       "description": "Renvoie le nom du document.",
       "path": "Calliope.html",
-      "line": 3982
+      "line": 3989
     },
     {
       "id": "ai-ecrire",
@@ -2371,7 +2371,7 @@
       "group": "ia",
       "description": "Remplace le document, sauf si des modifications non enregistrées sont présentes sans remplacer: true.",
       "path": "Calliope.html",
-      "line": 3983
+      "line": 3990
     },
     {
       "id": "ai-inserer",
@@ -2380,7 +2380,7 @@
       "group": "ia",
       "description": "Insère du texte au curseur via la pile d’annulation native.",
       "path": "Calliope.html",
-      "line": 3993
+      "line": 4000
     },
     {
       "id": "ai-ajouter",
@@ -2389,7 +2389,7 @@
       "group": "ia",
       "description": "Ajoute du texte à la fin du document.",
       "path": "Calliope.html",
-      "line": 3994
+      "line": 4001
     },
     {
       "id": "ai-html",
@@ -2398,7 +2398,7 @@
       "group": "ia",
       "description": "Renvoie le rendu HTML du document courant.",
       "path": "Calliope.html",
-      "line": 3999
+      "line": 4006
     },
     {
       "id": "ai-enregistrer",
@@ -2407,7 +2407,7 @@
       "group": "ia",
       "description": "Déclenche l’enregistrement du fichier Markdown.",
       "path": "Calliope.html",
-      "line": 4000
+      "line": 4007
     },
     {
       "id": "ai-aide",
@@ -2416,7 +2416,7 @@
       "group": "ia",
       "description": "Renvoie le contenu du guide #guide-agents.",
       "path": "Calliope.html",
-      "line": 4001
+      "line": 4008
     },
     {
       "id": "module-tauri",

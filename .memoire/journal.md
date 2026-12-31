@@ -2,6 +2,13 @@
 
 Mémoire de suivi : une entrée par modification, la plus récente en haut.
 
+## 2026-12-31 — Correction de la bande grise supérieure
+
+- Cause mesurée dans la WebView : le sprite SVG des icônes, censé être invisible, occupait 150 px dans le flux et repoussait toute l’interface vers le bas.
+- Le sprite utilise maintenant la classe `.icon-sprite` : position absolue, largeur et hauteur nulles, contenu masqué. Les symboles restent disponibles pour les balises `<use>` et les icônes de l’interface sont inchangées.
+- Le test desktop vérifie ce garde-fou de mise en page. Test réel sous Xvfb avant/après : la barre d’outils passe du décalage de 150 px au bord supérieur de la fenêtre, avec toutes les icônes visibles. `npm run test:desktop`, `cargo fmt --check`, `cargo test` et `cargo check` réussissent.
+- Cache PWA incrémenté à `calliope-v4` pour publier la correction aux applications installées depuis le site.
+
 ## 2026-12-31 — Applications de bureau Tauri
 
 - Ajout d’un wrapper Tauri 2.13.1 pour macOS universel, Windows x64 et Linux x64. `Calliope.html` reste la source unique embarquée ; le pont desktop est inactif dans les navigateurs.
